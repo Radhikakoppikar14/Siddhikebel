@@ -105,7 +105,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onGoToContact, brandId: br
 
       {/* About: compact so it fits on one screen */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
-        <div className="lg:col-span-9">
+        <div className="lg:col-span-8">
           <h2 className="text-xl sm:text-2xl font-bold font-editorial" style={{ color: brand.colorDark }}>
             About {brand.name}
           </h2>
@@ -113,9 +113,9 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onGoToContact, brandId: br
             <p key={i} className="mt-2 text-base leading-relaxed text-[#3D332E]">{para}</p>
           ))}
         </div>
-        <div className="lg:col-span-3">
+        <div className="lg:col-span-4 flex items-center">
           <div
-            className="overflow-hidden rounded-2xl bg-white w-full max-w-xs lg:max-w-none"
+            className="overflow-hidden rounded-2xl bg-white w-full"
             style={{ border: `1px solid ${brand.color}55`, borderBottom: `5px solid ${brand.color}` }}
           >
             <img
@@ -128,7 +128,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onGoToContact, brandId: br
                 const frame = e.currentTarget.parentElement;
                 if (frame) frame.style.display = 'none';
               }}
-              className="no-zoom block w-full h-auto max-h-56 object-cover bg-white"
+              className="no-zoom block w-full h-auto bg-white"
             />
           </div>
         </div>
