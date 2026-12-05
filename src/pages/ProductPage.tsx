@@ -57,14 +57,14 @@ export const ProductPage: React.FC<ProductPageProps> = ({ productId: productIdPr
             <span className="font-semibold">{product.name}</span>
           </nav>
           <div className="mt-4 flex flex-wrap items-center gap-4">
-            <Link to={brandPath(brand.id)} className="inline-flex items-center justify-center bg-white rounded-md shadow-sm border border-[#F1D9CA] w-32 h-14 px-3 py-1.5" aria-label={`${brand.name} products`}>
+            <Link to={brandPath(brand.id)} className="inline-flex items-center justify-center bg-white rounded-md shadow-sm border border-[#F1D9CA] shrink-0 w-32 h-12 sm:w-40 sm:h-14 px-3 py-1.5" aria-label={`${brand.name} products`}>
               {logoFailed ? (
                 <span className="text-sm font-bold">{brand.name}</span>
               ) : (
                 <img src={brand.logo} alt={`${brand.name} logo`} onError={() => setLogoFailed(true)} className="no-zoom max-h-full max-w-full object-contain" />
               )}
             </Link>
-            <h1 className="text-2xl sm:text-4xl leading-tight">{product.name}</h1>
+            <h1 className="product-title">{product.name}</h1>
           </div>
         </div>
       </header>
@@ -72,11 +72,11 @@ export const ProductPage: React.FC<ProductPageProps> = ({ productId: productIdPr
       {/* Image + summary + calls to action */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-10 grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
         <div
-          className="rounded-2xl bg-white overflow-hidden flex items-center justify-center min-h-[260px] sm:min-h-[380px]"
+          className="rounded-2xl bg-white overflow-hidden flex items-center justify-center min-h-[220px] sm:min-h-[280px] lg:min-h-[300px]"
           style={{ border: `1px solid ${brand.color}55`, borderBottom: `5px solid ${brand.color}` }}
         >
           {!product.image || imgFailed ? (
-            <div className="w-full h-full min-h-[260px] sm:min-h-[380px] flex flex-col items-center justify-center gap-2 px-4 text-center" style={{ backgroundColor: brand.colorTint }}>
+            <div className="w-full h-full min-h-[220px] sm:min-h-[280px] lg:min-h-[300px] flex flex-col items-center justify-center gap-2 px-4 text-center" style={{ backgroundColor: brand.colorTint }}>
               <Package className="w-14 h-14" style={{ color: brand.color }} strokeWidth={1.5} />
               <span className="text-sm font-semibold tracking-wide uppercase" style={{ color: brand.colorDark }}>{product.category}</span>
             </div>
@@ -87,7 +87,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ productId: productIdPr
               decoding="async"
               onError={() => setImgFailed(true)}
               style={product.imageZoom ? { transform: `scale(${product.imageZoom})` } : undefined}
-              className="no-zoom w-full h-full max-h-[460px] object-contain p-4"
+              className="no-zoom w-full h-full max-h-[300px] sm:max-h-[320px] object-contain p-4"
             />
           )}
         </div>

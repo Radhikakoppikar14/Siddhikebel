@@ -330,6 +330,12 @@ main h1 {
   letter-spacing: -0.025em !important;
 }
 
+/* Product detail page title: smaller than the big page titles so long product names stay tidy */
+main h1.product-title {
+  font-size: clamp(1.4rem, 1.05rem + 1.3vw, 2.1rem) !important;
+  line-height: 1.2 !important;
+}
+
 /* Hero slider overlay: keeps the white text readable over the video */
 .hero-overlay {
   background: linear-gradient(90deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.4) 100%);

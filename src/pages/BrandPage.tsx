@@ -49,7 +49,7 @@ const HeadingLogo: React.FC<{ src: string; name: string }> = ({ src, name }) => 
       loading="eager"
       decoding="async"
       onError={() => setFailed(true)}
-      className="no-zoom block shrink-0 h-[1.25em] w-[4.6em] object-contain object-left"
+      className="no-zoom block shrink-0 h-[1.5em] w-auto max-w-[5em] object-contain object-left"
     />
   );
 };
@@ -123,7 +123,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onGoToContact, brandId: br
       {/* About: compact so it fits on one screen */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
         <div className="lg:col-span-8">
-          <h2 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xl sm:text-2xl font-bold font-editorial" style={{ color: brand.colorDark }} aria-label={`About ${brand.name}`}>
+          <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xl sm:text-2xl font-bold font-editorial" style={{ color: brand.colorDark }} aria-label={`About ${brand.name}`}>
             <span>About</span>
             <HeadingLogo src={brand.logo} name={brand.name} />
           </h2>
@@ -155,7 +155,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onGoToContact, brandId: br
       {/* Catalogue products */}
       {products.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-10">
-          <h2 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-3xl sm:text-4xl font-bold font-editorial text-[#231815]" aria-label={`Featured ${brand.name.split(' ')[0]} products`}>
+          <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-3xl sm:text-4xl font-bold font-editorial text-[#231815]" aria-label={`Featured ${brand.name.split(' ')[0]} products`}>
             <span>Featured</span>
             <HeadingLogo src={brand.logo} name={brand.name} />
             <span>products</span>
