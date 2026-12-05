@@ -66,13 +66,12 @@ const APPLICATIONS = [
 ];
 
 const InfoCard: React.FC<{
-  num: string;
   title: string;
   desc: string;
   side?: 'left' | 'right';
   delay?: number;
   children?: React.ReactNode;
-}> = ({ num, title, desc, side, delay = 0, children }) => (
+}> = ({ title, desc, side, delay = 0, children }) => (
   <motion.div
     initial={{ opacity: 0, x: side === 'right' ? 24 : -24 }}
     whileInView={{ opacity: 1, x: 0 }}
@@ -82,11 +81,8 @@ const InfoCard: React.FC<{
     className="relative group rounded-2xl border border-[#F1D9CA] hover:border-[#D2430F]/50 bg-gradient-to-br from-white to-[#FFF1E8] shadow-sm hover:shadow-lg transition-all duration-200 p-4 sm:p-5 overflow-hidden cursor-default lg:flex-1 min-h-fit"
   >
     <div className="absolute top-0 left-0 right-0 h-1 bg-[#D2430F]/70 group-hover:bg-[#D2430F] transition-colors" />
-    <span className="absolute right-3 top-3.5 w-7 h-7 rounded-full bg-[#D2430F]/10 text-[#D2430F] text-[11px] font-mono font-bold flex items-center justify-center">
-      {num}
-    </span>
-    <h4 className="text-sm sm:text-base font-semibold text-[#231815] leading-snug pr-9">{title}</h4>
-    <p className="text-xs sm:text-[13px] text-[#5F524C] leading-relaxed mt-1">{desc}</p>
+    <h4 className="text-sm sm:text-base font-semibold text-[#231815] leading-snug">{title}</h4>
+    <p className="text-xs sm:text-[13px] text-[#111111] leading-relaxed mt-1">{desc}</p>
     {children}
   </motion.div>
 );
@@ -161,7 +157,7 @@ const AnimatedCounterCard: React.FC<{
           {label}
         </span>
         {subLabel && (
-          <span className="text-[11px] text-[#475569] font-normal block mt-0.5">
+          <span className="text-[11px] text-[#111111] font-normal block mt-0.5">
             {subLabel}
           </span>
         )}
@@ -197,7 +193,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenRfq, hideAbout =
             transition={{ duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
             className="lg:col-span-7 space-y-6"
           >
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#5F524C] px-3.5 py-1.5 rounded-full bg-[#FFF1E8] border border-[#F1D9CA]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#111111] px-3.5 py-1.5 rounded-full bg-[#FFF1E8] border border-[#F1D9CA]">
               <Sparkles className="w-3.5 h-3.5 text-[#D2430F]" />
               <span>About Siddhi Kabel</span>
             </div>
@@ -206,7 +202,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenRfq, hideAbout =
               Built on experience. <br className="hidden sm:inline" />
               Focused on your application.
             </h2>
-            <div className="space-y-4 text-sm sm:text-base text-[#231815]/85 font-light leading-relaxed">
+            <div className="space-y-4 text-sm sm:text-base text-[#111111] font-light leading-relaxed">
               <p>
                 Since 2008, Siddhi Kabel Corporation Private Limited has supported industrial businesses with electrical, automation, safety and infrastructure requirements. We provide access to trusted LAPP, Eaton, Partex and MENNEKES product ranges—alongside sourcing support for allied product needs.
               </p>
@@ -230,7 +226,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenRfq, hideAbout =
             <h3 className="mt-5 text-xl sm:text-2xl lg:text-3xl font-semibold text-[#231815] leading-snug">
               OEM sourcing, project coordination and MRO support—from one responsive team.
             </h3>
-            <p className="mt-4 text-sm sm:text-base text-[#5F524C] leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-[#111111] leading-relaxed">
               From product selection and supply coordination to MRO (Maintenance, Repair, and Overhaul) support shaped around your operation.
             </p>
             {onOpenRfq ? (
@@ -265,7 +261,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenRfq, hideAbout =
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
-              className="inline-block text-xs font-semibold tracking-widest uppercase text-[#5F524C] px-3.5 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA]"
+              className="inline-block text-xs font-semibold tracking-widest uppercase text-[#111111] px-3.5 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA]"
             >
               The Siddhi Kabel Advantage
             </motion.div>
@@ -278,7 +274,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenRfq, hideAbout =
             >
               Why industry chooses Siddhi Kabel.
             </motion.h2>
-            <p className="text-sm sm:text-base text-[#5F524C] font-light leading-relaxed">
+            <p className="text-sm sm:text-base text-[#111111] font-light leading-relaxed">
               Strong product partnerships. Real-world experience. One responsive team for your industrial requirements.
             </p>
           </div>
@@ -288,11 +284,11 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenRfq, hideAbout =
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px_1fr] gap-4 lg:gap-8 items-stretch">
               {/* LEFT COLUMN */}
               <div className="flex flex-col gap-4 order-1 lg:order-1">
-                <InfoCard num="01" side="left" title="One dependable source" desc="Electrical, safety, energy and automation ranges together.">
+                <InfoCard side="left" title="One dependable source" desc="Electrical, safety, energy and automation ranges together.">
                   <IconRow icons={[ShieldCheck, Cog]} />
                 </InfoCard>
 
-                <InfoCard num="02" side="left" delay={0.06} title="Authorised multi-brand partners" desc="Trusted products from LAPP, Eaton, Partex, MENNEKES and more.">
+                <InfoCard side="left" delay={0.06} title="Authorised multi-brand partners" desc="Trusted products from LAPP, Eaton, Partex, MENNEKES and more.">
                   <div className="grid grid-cols-4 gap-2 mt-3">
                     {BRAND_LOGOS.map((src) => (
                       <div key={src} className="h-10 rounded-lg bg-white border border-[#F1D9CA] flex items-center justify-center p-1.5">
@@ -302,7 +298,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenRfq, hideAbout =
                   </div>
                 </InfoCard>
 
-                <InfoCard num="03" side="left" delay={0.12} title="Broad product choice" desc="Options for industrial, commercial and domestic applications.">
+                <InfoCard side="left" delay={0.12} title="Broad product choice" desc="Options for industrial, commercial and domestic applications.">
                   <div className="flex items-stretch gap-2 mt-3">
                     {APPLICATIONS.map((a) => {
                       const I = a.icon;
@@ -340,9 +336,8 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenRfq, hideAbout =
                       <span className="w-11 h-11 rounded-full bg-[#D2430F] text-white flex items-center justify-center shadow-md mb-2">
                         <Users className="w-6 h-6" />
                       </span>
-                      <span className="text-[10px] font-mono font-bold text-[#D2430F] tracking-widest">04</span>
                       <span className="text-sm font-semibold text-[#231815] leading-snug">People who understand</span>
-                      <span className="text-[11px] text-[#5F524C] leading-snug mt-1">
+                      <span className="text-[11px] text-[#111111] leading-snug mt-1">
                         Responsive technical and commercial product guidance.
                       </span>
                     </div>
@@ -363,24 +358,23 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenRfq, hideAbout =
                     <span className="text-[9px] font-semibold tracking-widest mt-0.5">YEARS</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-[#D2430F]">05</span>
                     <h4 className="text-sm font-semibold text-[#231815] leading-snug">33+ years of experience</h4>
-                    <p className="text-xs text-[#5F524C] leading-relaxed mt-0.5">Industrial knowledge built across varied segments.</p>
+                    <p className="text-xs text-[#111111] leading-relaxed mt-0.5">Industrial knowledge built across varied segments.</p>
                   </div>
                 </motion.div>
               </div>
 
               {/* RIGHT COLUMN */}
               <div className="flex flex-col gap-4 order-4 lg:order-3">
-                <InfoCard num="06" side="right" title="100% statutory compliance" desc="Committed to meeting applicable statutory requirements in our business operations.">
+                <InfoCard side="right" title="100% statutory compliance" desc="Committed to meeting applicable statutory requirements in our business operations.">
                   <IconRow icons={[FileCheck, BadgeCheck]} />
                 </InfoCard>
 
-                <InfoCard num="07" side="right" delay={0.06} title="Planned stock, wider reach" desc="Inventory planning backed by an extensive network.">
+                <InfoCard side="right" delay={0.06} title="Planned stock, wider reach" desc="Inventory planning backed by an extensive network.">
                   <IconRow icons={[Warehouse, Truck, Globe]} />
                 </InfoCard>
 
-                <InfoCard num="08" side="right" delay={0.12} title="Ethical business practices" desc="Transparent dealings, quality-first decisions and trust built over time.">
+                <InfoCard side="right" delay={0.12} title="Ethical business practices" desc="Transparent dealings, quality-first decisions and trust built over time.">
                   <IconRow icons={[HeartHandshake, Scale, ShieldCheck]} />
                 </InfoCard>
               </div>

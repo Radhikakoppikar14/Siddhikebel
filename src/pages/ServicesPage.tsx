@@ -64,18 +64,18 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenRfq }) => {
             <div className="bg-white rounded-3xl border border-[#F1D9CA] p-8 sm:p-12 shadow-xs">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-8 space-y-4">
-                  <div className="text-xs font-semibold tracking-widest uppercase text-[#5F524C] px-3 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA] inline-block">
+                  <div className="text-xs font-semibold tracking-widest uppercase text-[#111111] px-3 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA] inline-block">
                     On-Site Engineering Assessment
                   </div>
                   <h3 className="text-2xl sm:text-3xl font-normal text-[#231815] font-editorial">
                     Need an Electrical Earth Pit Audit or Factory LED Retrofit Study?
                   </h3>
-                  <p className="text-sm text-[#5F524C] font-light leading-relaxed max-w-2xl">
+                  <p className="text-sm text-[#111111] font-light leading-relaxed max-w-2xl">
                     Our certified electrical engineers visit your manufacturing plant to measure soil resistivity, assess earth pit ohmic health, simulate LED lux levels, and propose an optimal, cost-effective execution plan.
                   </p>
                   <div className="flex flex-wrap gap-6 pt-2 text-xs text-[#231815]">
                     <span className="flex items-center gap-1.5 font-medium">
-                      <ShieldCheck className="w-4 h-4 text-[#5F524C]" />
+                      <ShieldCheck className="w-4 h-4 text-[#111111]" />
                       Earth Pit Resistance Auditing
                     </span>
                     <span className="flex items-center gap-1.5 font-medium">
@@ -83,7 +83,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenRfq }) => {
                       Shop Floor Lux Level Study
                     </span>
                     <span className="flex items-center gap-1.5 font-medium">
-                      <Zap className="w-4 h-4 text-[#5F524C]" />
+                      <Zap className="w-4 h-4 text-[#111111]" />
                       Earthing Design & Compliance Review
                     </span>
                   </div>
@@ -101,7 +101,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenRfq }) => {
                     href={`tel:${COMPANY_INFO.contacts.primaryPhone.replace(/\s+/g, '')}`}
                     className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-medium text-[#231815] bg-[#FFFAF6] border border-[#F1D9CA] hover:bg-[#F1D9CA]/30 rounded-xl transition-colors text-center shadow-2xs"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#5F524C]" />
+                    <Phone className="w-3.5 h-3.5 text-[#111111]" />
                     Call Desk: {COMPANY_INFO.contacts.primaryPhone}
                   </a>
                 </div>

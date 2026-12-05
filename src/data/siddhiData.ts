@@ -110,7 +110,7 @@ export const BRANDS_DATA: BrandInfo[] = [
     name: "LAPP",
     shortDesc: "Power, control, data and communication cables, single-core wires, cable glands, conduit systems and domestic wiring solutions for industrial and commercial applications.",
     fullDesc:
-      "LAPP is a global leader in integrated solutions and branded products for cable and connection technology. Headquartered in Stuttgart, Germany, it has over 65 years of experience, 5,500+ employees and a presence in 152 countries.\n\nLAPP India began operations in 1996, serves 12,000+ customers and manufactures at Bengaluru, Bhopal and Dharuhera. We supply ÖLFLEX® control cables, UNITRONIC® data cables, ETHERLINE® Ethernet cables, SKINTOP® cable glands, EPIC® connectors and SILVYN® conduits.",
+      "LAPP is a global leader in integrated solutions and branded products for cable and connection technology. Headquartered in Stuttgart, Germany, it has over 65 years of experience, 5,500+ employees and a presence in 152 countries.\n\nLAPP India began operations in the year 1996, serving 12,000+ customers and having Manufacturing facility at Bengaluru, Bhopal and Dharuhera. We supply ÖLFLEX® control cables, UNITRONIC® data cables, ETHERLINE® Ethernet cables, SKINTOP® cable glands, EPIC® connectors and SILVYN® conduits.",
     logo: "/images/clients/lapp.png",
     featuredImg: "/images/brands/lapp.jpg",
     aboutImg: "/images/brands/lapp-about.jpg",
@@ -124,12 +124,12 @@ export const BRANDS_DATA: BrandInfo[] = [
   {
     id: "eaton",
     name: "EATON",
-    shortDesc: "Complete switchgear and electrical control solutions, including circuit protection, motor protection, contactors, vacuum circuit breakers and UPS systems for industrial and commercial applications.",
+    shortDesc: "Complete switchgear and electrical control solutions, including circuit protection, motor protection, contacts and relays, vacuum circuit breakers and UPS systems for industrial and commercial applications.",
     fullDesc:
       "Eaton makes power and control products: contactors, MCCB, MPCB, ACB and VCB circuit breakers, Bussmann fuses and UPS systems.",
     logo: "/images/clients/eaton.png",
     featuredImg: "/images/brands/eaton.jpg",
-    categories: ["Contactors", "MCCB", "MCB", "MPCB", "ACB", "VCB", "Bussmann Fuses", "UPS: Single Phase / Three Phase"],
+    categories: ["Contacts and Relays", "MCCB", "MCB", "MPCB", "ACB", "VCB", "Bussmann Fuses", "UPS: Single Phase / Three Phase"],
     productCount: "Full Industrial Line",
     origin: "Germany / USA",
     color: "#2F7BFF",
@@ -253,7 +253,7 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     id: "eaton-contactors",
     brandId: "eaton",
     brandName: "EATON",
-    name: "Contactors",
+    name: "Contacts and Relays",
     category: "Industrial Switchgear",
     code: "DILM-XT",
     shortDesc: "Compact power contactors and contactor relays with low coil consumption and long electrical lifespan.",
@@ -597,7 +597,7 @@ export const SERVICES_DATA = [
       "Earth resistance testing with certified test reports",
       "Exothermic welding for low-impedance permanent bonding",
     ],
-    image: "/images/gallery/grounding.jpg",
+    image: "/images/gallery/earthing-compound-electrode.jpg",
   },
   {
     id: "energy",
@@ -651,7 +651,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Safety & Earthing",
     summary: "Chemical grounding and earthing solutions for plants, laboratories and buildings.",
     highlights: [],
-    image: "/images/gallery/grounding.jpg",
+    image: "/images/gallery/earthing-compound-electrode.jpg",
   },
   {
     id: "cs-led",

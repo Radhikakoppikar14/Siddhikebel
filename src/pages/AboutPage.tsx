@@ -18,6 +18,7 @@ import { WhyChooseUs } from '../components/WhyChooseUs';
 import { PageHeader } from '../components/PageHeader';
 import { ServiceSteps } from '../components/ServicesSteps';
 import { IndustriesServed } from '../components/IndustriesServed';
+import { VIDEO_THUMB, VIDEO_THUMB_FALLBACK, VIDEO_EMBED_URL } from '../data/video';
 
 interface AboutPageProps {
   onGoToContact?: (subject?: string) => void;
@@ -39,8 +40,6 @@ const preconnect = (...urls: string[]) => {
 
 // maxresdefault is a true 16:9 image (hqdefault is 4:3 with black bars, which looks cropped and blurry).
 // mqdefault is a true 16:9 fallback for videos that have no maxres thumbnail.
-const VIDEO_THUMB = 'https://i.ytimg.com/vi/e3a0qpri5NA/maxresdefault.jpg';
-const VIDEO_THUMB_FALLBACK = 'https://i.ytimg.com/vi/e3a0qpri5NA/mqdefault.jpg';
 const swapToFallbackThumb = (e: React.SyntheticEvent<HTMLImageElement>) => {
   const img = e.currentTarget;
   if (img.src !== VIDEO_THUMB_FALLBACK) img.src = VIDEO_THUMB_FALLBACK;
@@ -48,6 +47,52 @@ const swapToFallbackThumb = (e: React.SyntheticEvent<HTMLImageElement>) => {
 const checkThumbSize = (e: React.SyntheticEvent<HTMLImageElement>) => {
   // YouTube answers with a tiny 120px placeholder when maxres does not exist
   if (e.currentTarget.naturalWidth <= 200) swapToFallbackThumb(e);
+};
+
+const COMPANY_PHOTOS = [
+  { src: '/images/company/full-team.jpg', alt: 'The full Siddhi Kabel team', caption: 'The Siddhi Kabel team', chip: 'Our team', wide: true },
+  { src: '/images/company/sales-team.jpg', alt: 'Siddhi Kabel sales team', caption: 'Siddhi Kabel sales team', chip: 'Sales team' },
+  { src: '/images/company/warehouse.jpg', alt: 'Siddhi Kabel warehouse in Bangalore', caption: 'Our warehouse in Bangalore', chip: 'Warehouse' },
+  { src: '/images/company/office.jpg', alt: 'Siddhi Kabel office and company premises', caption: 'Our office and premises', chip: 'Office & premises' },
+];
+
+const CompanyPhotos: React.FC<{ onOpen: (img: { src: string; alt: string; caption: string }) => void }> = ({ onOpen }) => {
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
+  const shown = COMPANY_PHOTOS.filter((p) => !failed[p.src]);
+  if (shown.length === 0) return null;
+  return (
+    <section id="our-people-premises" className="py-12 sm:py-16 bg-white border-b border-[#F1D9CA]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-8">
+          <h2 className="text-[#231815] font-editorial">Our people and premises.</h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {shown.map((p) => (
+            <button
+              key={p.src}
+              type="button"
+              onClick={() => onOpen({ src: p.src, alt: p.alt, caption: p.caption })}
+              aria-label={`View photo: ${p.chip}`}
+              className={`group relative h-60 sm:h-72 rounded-3xl overflow-hidden border border-[#F1D9CA] shadow-md hover:shadow-xl transition-shadow cursor-pointer text-left ${p.wide ? 'sm:col-span-2 lg:col-span-3 lg:h-96' : ''}`}
+            >
+              <img
+                decoding="async"
+                loading="lazy"
+                src={p.src}
+                alt={p.alt}
+                onError={() => setFailed((f) => ({ ...f, [p.src]: true }))}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                <span className="inline-block text-xs font-semibold text-[#231815] bg-white/90 px-3 py-1.5 rounded-full">{p.chip}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onGoToContact }) => {
@@ -60,7 +105,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoToContact }) => {
   }, []);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string; caption: string } | null>(null);
 
-  const handleInquire = (topic: string) => {
+  const handleEnquire = (topic: string) => {
     if (onGoToContact) {
       onGoToContact(topic);
     }
@@ -99,7 +144,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoToContact }) => {
                   title: 'Vision',
                   text: 'To be the most trusted and preferred industrial solutions partner, recognized for reliability, credibility, customer value, employee growth, and sustainable profitability.',
                   cta: 'Partner with us',
-                  topic: 'Vision & Solutions Inquiry',
+                  topic: 'Vision & Solutions Enquiry',
                 },
                 {
                   icon: Target,
@@ -119,10 +164,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoToContact }) => {
                     </span>
                     <h3 className="text-xl sm:text-2xl font-semibold text-[#231815]">{title}</h3>
                   </div>
-                  <p className="mt-3 text-sm text-[#5F524C] leading-relaxed">{text}</p>
+                  <p className="mt-3 text-sm text-[#111111] leading-relaxed">{text}</p>
                   <button
                     type="button"
-                    onClick={() => handleInquire(topic)}
+                    onClick={() => handleEnquire(topic)}
                     className="mt-4 self-start inline-flex items-center gap-1.5 text-sm font-semibold text-[#D2430F] hover:text-[#A8340A] transition-colors cursor-pointer"
                   >
                     {cta}
@@ -174,14 +219,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoToContact }) => {
         </div>
       </section>
 
+      {/* Company photographs: full team, sales team, warehouse, office / premises.
+          Drop the real photos in /public/images/company (names below). A tile only shows when its photo exists. */}
+      <CompanyPhotos onOpen={setLightboxImage} />
+
       {/* Corporate video: its own section */}
       <section id="corporate-video" className="py-12 sm:py-16 bg-[#FFFAF6]">
         <div className="max-w-5xl mx-auto px-4 sm:px-8">
           <div className="text-center max-w-3xl mx-auto mb-8">
             <h2 className="text-[#231815] font-editorial">See us in action.</h2>
-            <p className="mt-3 text-sm sm:text-base text-[#5F524C] leading-relaxed">
-              Explore our comprehensive cable supply, specialized machine harness integration, and central Bangalore warehouse logistics.
-            </p>
           </div>
         {/* Company video */}
         <div className="flex flex-col rounded-3xl overflow-hidden border border-[#F1D9CA] bg-white shadow-xl">
@@ -201,7 +247,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoToContact }) => {
                   </span>
                 )}
                 <iframe
-                  src="https://www.youtube-nocookie.com/embed/e3a0qpri5NA?rel=0&modestbranding=1&autoplay=1&playsinline=1"
+                  src={VIDEO_EMBED_URL}
                   title="Siddhi Kabel Corporate Overview"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
@@ -247,12 +293,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoToContact }) => {
               </span>
               <span>
                 <span className="block text-sm font-semibold text-[#231815]">Siddhi Kabel Corporate &amp; Engineering Reel</span>
-                <span className="block text-xs text-[#5F524C]">Authorised Industrial Cables, Automation Switchgear &amp; Safety Systems</span>
               </span>
             </div>
             <button
               type="button"
-              onClick={() => handleInquire('Corporate Video Inquiry')}
+              onClick={() => handleEnquire('Corporate Video Enquiry')}
               className="group inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#D2430F] hover:bg-[#A8340A] rounded-full transition-colors cursor-pointer shadow-md shrink-0"
             >
               Request Facility Visit
@@ -279,14 +324,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoToContact }) => {
                 <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight !text-[#231815]">
                   Let’s keep your next project moving.
                 </h2>
-                <p className="mt-3 text-sm sm:text-base text-[#5F524C] leading-relaxed">
+                <p className="mt-3 text-sm sm:text-base text-[#111111] leading-relaxed">
                   Tell us what you are building, connecting or maintaining. Our team is ready to help with suitable industrial product options.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row lg:flex-col lg:items-end sm:items-center gap-4 shrink-0">
                 <button
                   type="button"
-                  onClick={() => handleInquire('Project enquiry')}
+                  onClick={() => handleEnquire('Project enquiry')}
                   className="group inline-flex items-center justify-center gap-2 bg-[#D2430F] hover:bg-[#A8340A] text-white text-sm font-semibold rounded-full px-7 py-3.5 shadow-md hover:shadow-xl transition-all duration-300 motion-safe:hover:-translate-y-0.5 cursor-pointer"
                 >
                   Talk to Siddhi Kabel
@@ -311,7 +356,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoToContact }) => {
                   </span>
                   <span>
                     <span className="block text-base font-semibold text-[#231815] group-hover:text-[#A8340A] transition-colors">{title}</span>
-                    <span className="block mt-0.5 text-sm text-[#5F524C]">{desc}</span>
+                    <span className="block mt-0.5 text-sm text-[#111111]">{desc}</span>
                   </span>
                   <span aria-hidden="true" className="absolute left-0 bottom-0 h-1 w-0 rounded-bl-2xl bg-[#D2430F] transition-all duration-500 group-hover:w-full" />
                 </li>
@@ -361,16 +406,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoToContact }) => {
                 />
               </div>
 
-              <div className="mt-3 shrink-0 flex flex-wrap items-center justify-between gap-3 px-2 text-xs text-[#5F524C]">
+              <div className="mt-3 shrink-0 flex flex-wrap items-center justify-between gap-3 px-2 text-xs text-[#111111]">
                 <span>Authorized Siddhi Kabel Corporate Archives</span>
                 <button
                   onClick={() => {
                     setLightboxImage(null);
-                    handleInquire(`Inquiry from image: ${lightboxImage.caption}`);
+                    handleEnquire(`Enquiry from image: ${lightboxImage.caption}`);
                   }}
                   className="px-4 py-2 bg-[#D2430F] hover:bg-[#A8340A] text-[#FFFAF6] rounded-xl font-semibold transition-colors cursor-pointer"
                 >
-                  Inquire About This Service
+                  Enquire About This Service
                 </button>
               </div>
             </motion.div>

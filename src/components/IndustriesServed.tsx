@@ -16,7 +16,7 @@ export const IndustriesServed: React.FC = () => (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center max-w-3xl mx-auto">
         <h2 className="text-[#231815] font-editorial">Supporting the people who keep work moving.</h2>
-        <p className="mt-3 text-sm sm:text-base text-[#5F524C] leading-relaxed">
+        <p className="mt-3 text-sm sm:text-base text-[#111111] leading-relaxed">
           From a single product requirement to a project supply need, we support customers across India.
         </p>
       </div>

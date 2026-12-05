@@ -42,7 +42,7 @@ export const AlliedPage: React.FC<AlliedPageProps> = ({ onOpenRfq }) => {
                       loading="lazy"
                       decoding="async"
                       onError={() => setFailed((f) => ({ ...f, [s.slug]: true }))}
-                      className="no-zoom w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className={`no-zoom w-full h-full group-hover:scale-105 transition-transform duration-500 object-contain bg-white p-1`}
                     />
                   )}
                 </div>
@@ -51,7 +51,7 @@ export const AlliedPage: React.FC<AlliedPageProps> = ({ onOpenRfq }) => {
                   <h3 className="mt-1 text-lg font-semibold text-[#231815] leading-snug group-hover:text-[#D2430F] transition-colors">
                     {s.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#5F524C] leading-relaxed line-clamp-3">{s.intro}</p>
+                  <p className="mt-2 text-sm text-[#111111] leading-relaxed line-clamp-3">{s.intro}</p>
                   <span className="mt-auto pt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#D2430F]">
                     View details <ArrowRight className="w-3.5 h-3.5" />
                   </span>

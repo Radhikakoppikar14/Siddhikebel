@@ -5,6 +5,7 @@ import { StatsStrip } from '../components/WhyChooseUs';
 import { BrandServicesSection } from '../components/BrandServicesSection';
 import { CaseStudiesSection } from '../components/CaseStudiesSection';
 import { ClientsWall } from '../components/ClientsWall';
+import { WhyBrands } from '../components/WhyBrands';
 import { MotionReveal } from '../components/MotionReveal';
 
 
@@ -26,6 +27,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onGoToContact, onSelectBrand
       <MotionReveal direction="up" yOffset={50} duration={0.9}>
         <BrandServicesSection onOpenRfq={onGoToContact} />
       </MotionReveal>
+
+      {/* 3b. Why LAPP, Eaton and Partex */}
+      <WhyBrands />
 
       {/* 4. Trusted brand partners + allied products & services (now after the four brand sections) */}
       <MotionReveal direction="up" yOffset={50} duration={0.9}>

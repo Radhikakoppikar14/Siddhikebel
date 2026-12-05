@@ -22,7 +22,7 @@
     --color-surface: #FFFAF6;
     --color-line: #F1D9CA;
     --color-accent: #D2430F;
-    --color-body: #5F524C;
+    --color-body: #111111;
     --color-ink: #231815;
   }
 
@@ -338,4 +338,14 @@ main h1 {
 /* Eaton slide: slightly darker on the left */
 .hero-overlay--eaton {
   background: linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.65) 55%, rgba(0,0,0,.4) 100%);
+}
+/* ------------------------------------------------------------------
+   Brand showcase (home + products): one brand per screen.
+   Laptops/desktops: SectionScroll glides LAPP -> Eaton -> Partex -> Mennekes.
+   Touch screens: native scroll-snap does the same job.
+------------------------------------------------------------------- */
+.brand-snap { scroll-margin-top: 4.5rem; }
+@media (hover: none) and (pointer: coarse) and (min-width: 1024px) {
+  html:has(.brand-snap) { scroll-snap-type: y proximity; }
+  .brand-snap { scroll-snap-align: start; }
 }

@@ -120,16 +120,16 @@ export const Footer: React.FC<FooterProps> = () => {
             </h4>
             <ul className="space-y-1.5 text-xs font-light text-white/80">
               <li className="group">
-                <span className="hover:text-[#FFD7C2] transition-colors">LAPP (ÖLFLEX / UNITRONIC)</span>
+                <span className="hover:text-[#FFD7C2] transition-colors">Lapp - Cables</span>
               </li>
               <li className="group">
-                <span className="hover:text-[#FFD7C2] transition-colors">EATON Switchgear</span>
+                <span className="hover:text-[#FFD7C2] transition-colors">Eaton - Switchgears</span>
               </li>
               <li className="group">
-                <span className="hover:text-[#FFD7C2] transition-colors">PARTEX Marking Systems</span>
+                <span className="hover:text-[#FFD7C2] transition-colors">Partex - Marking Systems</span>
               </li>
               <li className="group">
-                <span className="hover:text-[#FFD7C2] transition-colors">MENNEKES Plugs &amp; Sockets</span>
+                <span className="hover:text-[#FFD7C2] transition-colors">Mennekes - Plugs and Sockets</span>
               </li>
               
               

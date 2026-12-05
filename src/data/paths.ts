@@ -19,3 +19,6 @@ export const brandPath = (brandId: string) => `/products_${brandId}.html`;
 
 /** /services_lt-ht-cables.html, /services_mro-services.html ... */
 export const servicePath = (slug: string) => `/services_${slug}.html`;
+
+/** Product detail pages, e.g. /product_lapp-power-control.html (one for every featured product card) */
+export const productPath = (productId: string) => `/product_${productId}.html`;

@@ -30,7 +30,7 @@ export const INDUSTRIES: IndustryItem[] = [
   },
   {
     name: "Panel Builders & System Integrators",
-    desc: "Contactors, pilot devices, wire marking and DIN-rail components for control panels.",
+    desc: "Contacts and Relays, pilot devices, wire marking and DIN-rail components for control panels.",
     image: "/images/industries/panel-builders.jpg",
   },
   {
@@ -127,7 +127,7 @@ export const SERVED_INDUSTRIES: IndustryItem[] = [
   },
   {
     name: "System integrators",
-    desc: "Contactors, pilot devices, wire marking and DIN-rail components for control panels.",
+    desc: "Contacts and Relays, pilot devices, wire marking and DIN-rail components for control panels.",
     image: "/images/industries/panel-builders.jpg",
   },
 ];

@@ -15,7 +15,7 @@ const FIELD_INPUT =
   'w-full pl-9 pr-2.5 py-3 bg-[#FFFAF6] border border-[#EBDCD2] rounded-xl text-[13px] leading-snug text-[#231815] placeholder:text-[#7A6B64] hover:border-[#D8C3B6] focus:outline-hidden focus:bg-white focus:border-[#D2430F] focus:ring-4 focus:ring-[#D2430F]/10 transition-all';
 const ACCEPTED_FILES = '.pdf,.xls,.xlsx,.csv,.doc,.docx,.png,.jpg,.jpeg,.webp';
 const MAX_FILE_MB = 10;
-const LABEL = 'block text-[11px] font-semibold uppercase tracking-wider text-[#5F524C] mb-1.5';
+const LABEL = 'block text-[11px] font-semibold uppercase tracking-wider text-[#111111] mb-1.5';
 
 export const ContactModal: React.FC<ContactModalProps> = ({
   isOpen,
@@ -42,8 +42,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({
         name: '',
         email: '',
         phone: '',
-        subject: `Inquiry: ${prefilledItem}`,
-        message: `Hello, I would like to inquire regarding specifications, pricing, and availability for: ${prefilledItem}.`,
+        subject: `Enquiry: ${prefilledItem}`,
+        message: `Hello, I would like to enquire regarding specifications, pricing, and availability for: ${prefilledItem}.`,
       });
     } else {
       setFormState({
@@ -183,8 +183,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   <h4 className="text-2xl font-semibold text-[#231815] font-editorial">
                     Message Successfully Sent!
                   </h4>
-                  <p className="text-xs sm:text-sm text-[#5F524C] font-light max-w-sm leading-relaxed">
-                    Thank you, <strong className="font-semibold text-[#231815]">{formState.name}</strong>. An application sales engineer from Siddhi Kabel Bangalore will review your inquiry and get in touch with you shortly.
+                  <p className="text-xs sm:text-sm text-[#111111] font-light max-w-sm leading-relaxed">
+                    Thank you, <strong className="font-semibold text-[#231815]">{formState.name}</strong>. An application sales engineer from Siddhi Kabel Bangalore will review your enquiry and get in touch with you shortly.
                   </p>
                   <button
                     onClick={onClose}
@@ -197,7 +197,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="pr-10">
                     <h4 className="text-lg sm:text-xl font-semibold text-[#231815] font-editorial">
-                      Send an Inquiry Message
+                      Send an Enquiry Message
                     </h4>
                     <div className="mt-2 h-1 w-12 rounded-full bg-[#D2430F]" />
                     {prefilledItem && (
@@ -291,7 +291,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                       accept={ACCEPTED_FILES}
                       onChange={handleFile}
                       className="sr-only"
-                      id="inquiry-attachment"
+                      id="enquiry-attachment"
                     />
                     <div className="flex flex-wrap items-center gap-3">
                       <button
@@ -310,7 +310,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                           </button>
                         </span>
                       ) : (
-                        <span className="text-[11px] text-[#5F524C]">PDF, Excel, Word or image (max {MAX_FILE_MB} MB)</span>
+                        <span className="text-[11px] text-[#111111]">PDF, Excel, Word or image (max {MAX_FILE_MB} MB)</span>
                       )}
                     </div>
                     {fileError && <p className="mt-1.5 text-[11px] text-[#B42318]" role="alert">{fileError}</p>}
@@ -320,7 +320,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     <button
                       type="button"
                       onClick={onClose}
-                      className="px-5 py-3 text-xs font-semibold text-[#5F524C] hover:text-[#231815] hover:bg-[#FFF1E8] rounded-full transition-colors cursor-pointer"
+                      className="px-5 py-3 text-xs font-semibold text-[#111111] hover:text-[#231815] hover:bg-[#FFF1E8] rounded-full transition-colors cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -335,7 +335,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                         <span>Sending...</span>
                       ) : (
                         <>
-                          <span>Send Inquiry</span>
+                          <span>Send Enquiry</span>
                           <Send className="w-3.5 h-3.5" />
                         </>
                       )}

@@ -16,9 +16,16 @@ export interface BrandDetail {
  * page lists their catalogue products from siddhiData.ts.
  */
 export const BRAND_DETAILS: Record<string, BrandDetail> = {
+  lapp: {
+    // Exact text supplied by Siddhi (December 2026). Please confirm punctuation and capitalisation before publishing.
+    intro:
+      "LAPP India began operations in the year 1996, serving 12,000+ customers and having Manufacturing facility at Bengaluru, Bhopal and Dharuhera.",
+    sections: [],
+  },
+
   eaton: {
     intro:
-      "Eaton is a power management company doing business in more than 160 countries, with over 92,000 employees and a history that goes back to 1911. Its electrical business covers power distribution, power quality, control and automation, power monitoring and energy management products and services.\n\nWe supply Eaton’s range for industrial and commercial applications: contactors, MCCB, MPCB, ACB and VCB circuit breakers, Bussmann fuses and UPS systems, helping plants and panel builders protect, control and manage their electrical power.",
+      "Eaton is a power management company doing business in more than 160 countries, with over 92,000 employees and a history that goes back to 1911. Its electrical business covers power distribution, power quality, control and automation, power monitoring and energy management products and services.\n\nWe supply Eaton’s range for industrial and commercial applications: contacts and relays, MCCB, MPCB, ACB and VCB circuit breakers, Bussmann fuses and UPS systems, helping plants and panel builders protect, control and manage their electrical power.",
     sections: [
       {
         title: "RMQ 22.5 mm Pilot Devices",
@@ -47,7 +54,7 @@ export const BRAND_DETAILS: Record<string, BrandDetail> = {
         ],
       },
       {
-        title: "Contactors & Contactor Relays",
+        title: "Contacts and Relays",
         items: [
           "Mini contactor relays, AC and DC contactor systems",
           "High-rated contactors up to 1600 A AC-3 and up to 2600 A AC-1",

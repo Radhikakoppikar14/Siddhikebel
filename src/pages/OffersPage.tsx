@@ -10,8 +10,8 @@ export const OffersPage: React.FC<OffersPageProps> = ({ onGoToContact }) => {
   return (
     <div>
       <PageHeader
-        title="Check our RFQ site"
-        breadcrumb="RFQ Site & Special Offers"
+        title="Visit our Eshop"
+        breadcrumb="Eshop & Special Offers"
         category="Siddhi Kabel Corporation Private Limited"
         bgVideo="/assets/videos/hero-1.mp4"
       />

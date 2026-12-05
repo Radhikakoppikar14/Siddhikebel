@@ -1,6 +1,7 @@
 import React from 'react';
 import { PageHeader } from '../components/PageHeader';
 import { BrandServicesSection } from '../components/BrandServicesSection';
+import { WhyBrands } from '../components/WhyBrands';
 import { ProductItem } from '../data/siddhiData';
 
 interface ProductsPageProps {
@@ -22,6 +23,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onGoToContact }) => 
       />
 
       <BrandServicesSection onOpenRfq={onGoToContact} />
+
+      <WhyBrands />
     </div>
   );
 };

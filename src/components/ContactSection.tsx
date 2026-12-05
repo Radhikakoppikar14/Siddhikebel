@@ -15,9 +15,9 @@ export const ContactSection: React.FC = () => {
     name: '',
     email: '',
     phone: '',
-    subject: prefilledProduct ? `Inquiry: ${prefilledProduct}` : '',
+    subject: prefilledProduct ? `Enquiry: ${prefilledProduct}` : '',
     message: prefilledProduct
-      ? `Hello, I would like to inquire about specifications, pricing, and availability for: ${prefilledProduct}.`
+      ? `Hello, I would like to enquire about specifications, pricing, and availability for: ${prefilledProduct}.`
       : '',
   });
 
@@ -28,8 +28,8 @@ export const ContactSection: React.FC = () => {
     if (prefilledProduct) {
       setFormState((prev) => ({
         ...prev,
-        subject: `Inquiry: ${prefilledProduct}`,
-        message: `Hello, I would like to inquire about specifications, pricing, and availability for: ${prefilledProduct}.`,
+        subject: `Enquiry: ${prefilledProduct}`,
+        message: `Hello, I would like to enquire about specifications, pricing, and availability for: ${prefilledProduct}.`,
       }));
     }
   }, [prefilledProduct]);
@@ -44,8 +44,8 @@ export const ContactSection: React.FC = () => {
   };
 
   const inputCls =
-    'w-full px-4 py-3 bg-[#FFFAF6] border border-[#F1D9CA] rounded-xl focus:bg-white focus:outline-hidden focus:border-[#F1D9CA] focus:ring-2 focus:ring-[#5F524C]/20 transition-all text-[#231815]';
-  const labelCls = 'text-xs font-bold text-[#5F524C] uppercase tracking-wider mb-1';
+    'w-full px-4 py-3 bg-[#FFFAF6] border border-[#F1D9CA] rounded-xl focus:bg-white focus:outline-hidden focus:border-[#F1D9CA] focus:ring-2 focus:ring-[#111111]/20 transition-all text-[#231815]';
+  const labelCls = 'text-xs font-bold text-[#111111] uppercase tracking-wider mb-1';
   const iconCls = 'p-3 bg-white rounded-2xl border border-[#F1D9CA] shrink-0';
 
   return (
@@ -59,7 +59,7 @@ export const ContactSection: React.FC = () => {
             className="mb-6 p-4 bg-[#D2430F]/8 border border-[#F1D9CA] rounded-2xl flex items-center justify-between gap-4 text-xs text-[#231815]"
           >
             <div className="flex items-center gap-2">
-              <span className="font-semibold text-[#5F524C]">Inquiring about:</span>
+              <span className="font-semibold text-[#111111]">Enquiring about:</span>
               <span className="font-medium">{prefilledProduct}</span>
             </div>
             <span className="text-[#D2430F] font-light hidden sm:inline">Form automatically prepared below</span>
@@ -75,7 +75,7 @@ export const ContactSection: React.FC = () => {
               </div>
               <div>
                 <h3 className={labelCls}>Head Office</h3>
-                <p className="text-sm text-[#5F524C] leading-relaxed">
+                <p className="text-sm text-[#111111] leading-relaxed">
                   <strong className="font-semibold text-[#231815]">{COMPANY_INFO.name}</strong>
                   <br />
                   {contacts.address.line1},
@@ -93,7 +93,7 @@ export const ContactSection: React.FC = () => {
               </div>
               <div>
                 <h3 className={labelCls}>Call</h3>
-                <div className="space-y-1 text-sm text-[#5F524C]">
+                <div className="space-y-1 text-sm text-[#111111]">
                   {[contacts.primaryPhone, contacts.secondaryPhone].map((n) => (
                     <p key={n}>
                       <a href={telHref(n)} className="hover:text-[#D2430F] font-mono font-medium transition-colors">
@@ -111,13 +111,13 @@ export const ContactSection: React.FC = () => {
               </div>
               <div>
                 <h3 className={labelCls}>Sales</h3>
-                <p className="text-sm text-[#5F524C]">
+                <p className="text-sm text-[#111111]">
                   <a href={`mailto:${contacts.salesEmail}`} className="font-mono hover:text-[#D2430F] transition-colors">
                     {contacts.salesEmail}
                   </a>
                 </p>
                 <h3 className={labelCls + ' mt-3'}>Enquiry</h3>
-                <p className="text-sm text-[#5F524C]">
+                <p className="text-sm text-[#111111]">
                   <a href={`mailto:${contacts.infoEmail}`} className="font-mono hover:text-[#D2430F] transition-colors">
                     {contacts.infoEmail}
                   </a>
@@ -131,7 +131,7 @@ export const ContactSection: React.FC = () => {
               </div>
               <div>
                 <h3 className={labelCls}>Business Hours</h3>
-                <table className="text-sm text-[#5F524C]">
+                <table className="text-sm text-[#111111]">
                   <tbody>
                     {contacts.hours.map((h) => (
                       <tr key={h.days}>
@@ -155,16 +155,16 @@ export const ContactSection: React.FC = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 className="p-8 text-center space-y-3 bg-[#FFFAF6] rounded-2xl border border-[#F1D9CA]"
               >
-                <div className="w-12 h-12 rounded-full bg-[#F1D9CA]/50 text-[#5F524C] flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-full bg-[#F1D9CA]/50 text-[#111111] flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h4 className="text-lg font-medium text-[#231815] font-editorial">Enquiry Sent</h4>
-                <p className="text-xs text-[#5F524C] max-w-sm mx-auto leading-relaxed">
+                <p className="text-xs text-[#111111] max-w-sm mx-auto leading-relaxed">
                   Thank you for contacting Siddhi Kabel. Our sales team will get back to you shortly.
                 </p>
                 <button
                   onClick={() => setIsSent(false)}
-                  className="mt-3 text-xs font-semibold text-[#5F524C] underline cursor-pointer"
+                  className="mt-3 text-xs font-semibold text-[#111111] underline cursor-pointer"
                 >
                   Send another enquiry
                 </button>

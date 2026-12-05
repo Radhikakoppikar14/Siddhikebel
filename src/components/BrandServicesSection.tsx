@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ZoomIn, X, Sparkles, ChevronRight } from 'lucide-react';
 import { BRANDS_DATA, PRODUCTS_CATALOG } from '../data/siddhiData';
 import { brandPath } from '../data/paths';
+import { useFitHeight } from '../hooks/useFitHeight';
+import { EshopCta } from './EshopCta';
 
 interface BrandCategory {
   label: string;
@@ -41,7 +43,7 @@ const BLOCKS: BrandBlock[] = [
     title: 'EATON',
     subtitle: 'Switchgear & Control',
     categories: [
-      { label: 'Contactors', productId: 'eaton-contactors' },
+      { label: 'Contacts and Relays', productId: 'eaton-contactors' },
       { label: 'MCCB', productId: 'eaton-mccb' },
       { label: 'MCB', productId: 'eaton-mcb' },
       { label: 'MPCB', productId: 'eaton-pkz' },
@@ -165,28 +167,12 @@ interface Props {
 export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
   const [photo, setPhoto] = useState<{ src: string; title: string } | null>(null);
 
-  return (
-    <section id="services" className="py-10 sm:py-12 bg-white border-b border-[#F1D9CA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-8">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-[#5F524C] mb-3 px-3 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA]">
-              <Sparkles className="w-3.5 h-3.5 text-[#D2430F]" />
-              Engineering Capabilities
-            </div>
-            <h2 className="text-3xl sm:text-5xl text-[#231815] font-editorial tracking-tight">
-              Services For Industries
-            </h2>
-          </div>
-          <p className="text-sm sm:text-base text-[#5F524C] max-w-md leading-relaxed">
-            Get benefited with our unique industrial solutions specially designed for Indian
-            industries to enhance electrical performance and safety compliance.
-          </p>
-        </div>
+  // Each brand is its own full-screen section on laptops/desktops (one view each): LAPP -> Eaton -> Partex -> Mennekes.
+  // SectionScroll glides from one to the next on scroll; touch screens use CSS scroll-snap (see .brand-snap in index.css).
+  const fitH = useFitHeight(false);
 
-        {/* One section per brand */}
-        <div className="space-y-5 sm:space-y-8">
+  return (
+    <>
           {BLOCKS.map((b, i) => {
             const brand = BRANDS_DATA.find((x) => x.id === b.brandId);
             if (!brand) return null;
@@ -200,15 +186,38 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
               : PRODUCTS_CATALOG.filter((p) => p.brandId === brand.id && p.image).slice(0, 3);
 
             return (
-              <article
+              <section
                 key={b.brandId}
+                id={i === 0 ? 'services' : undefined}
+                className="brand-snap bg-white border-b border-[#F1D9CA] py-5 sm:py-6 lg:py-[clamp(0.5rem,1.8vh,1.5rem)] lg:flex lg:flex-col lg:justify-center"
+                style={fitH ? { minHeight: fitH } : undefined}
+              >
+              <div className="max-w-7xl mx-auto px-4 sm:px-8 w-full">
+              {i === 0 && (
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-4 lg:mb-[clamp(0.4rem,1.6vh,1.25rem)]">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-[#111111] mb-2 lg:mb-[clamp(0.2rem,0.8vh,0.5rem)] px-3 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA]">
+                      <Sparkles className="w-3.5 h-3.5 text-[#D2430F]" />
+                      Engineering Capabilities
+                    </div>
+                    <h2 className="text-3xl sm:text-5xl text-[#231815] font-editorial tracking-tight">
+                      Services For Industries
+                    </h2>
+                  </div>
+                  <p className="text-sm sm:text-base text-[#111111] max-w-md leading-relaxed">
+                    Get benefited with our unique industrial solutions specially designed for Indian
+                    industries to enhance electrical performance and safety compliance.
+                  </p>
+                </div>
+              )}
+              <article
                 id={`brand-${brand.id}`}
                 className="flex flex-col bg-white rounded-2xl border overflow-hidden shadow-xs hover:shadow-lg transition-shadow"
                 style={{ borderColor: `${theme.bar}55` }}
               >
                 {/* Brand header: logo + name + tagline, in the brand colour */}
                 <div
-                  className="px-4 sm:px-10 py-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-white"
+                  className="px-4 sm:px-10 py-4 lg:py-[clamp(0.4rem,1.5vh,1rem)] flex flex-wrap items-center gap-x-5 gap-y-3 text-white"
                   style={{ backgroundColor: theme.bar }}
                 >
                   <LogoChip src={brand.logo} name={brand.name} />
@@ -220,22 +229,22 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2">
                   {/* Text + categories */}
-                  <div className={`p-4 sm:p-10 flex flex-col gap-4 sm:gap-5 ${imageLeft ? 'lg:order-2' : ''}`}>
-                    <p className="text-sm sm:text-base text-[#231815]/85 leading-relaxed">{brand.shortDesc}</p>
+                  <div className={`p-4 sm:p-10 lg:p-[clamp(0.75rem,2.6vh,2.5rem)] flex flex-col gap-4 sm:gap-5 lg:gap-[clamp(0.5rem,1.8vh,1.25rem)] ${imageLeft ? 'lg:order-2' : ''}`}>
+                    <p className="text-sm sm:text-base lg:text-[clamp(0.8rem,1.9vh,1rem)] text-[#111111] leading-relaxed lg:leading-snug">{brand.shortDesc}</p>
 
                     <div>
                       <h3
-                        className="text-[11px] font-semibold uppercase tracking-widest mb-3"
+                        className="text-[11px] font-semibold uppercase tracking-widest mb-3 lg:mb-[clamp(0.25rem,1vh,0.75rem)]"
                         style={{ color: theme.dark }}
                       >
                         Product categories
                       </h3>
-                      <ul className="grid grid-cols-2 gap-2 sm:gap-2.5">
+                      <ul className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:gap-[clamp(0.25rem,1vh,0.625rem)]">
                         {b.categories.map((c, n) => (
                           <li key={c.label}>
                             <Link
                               to={`${listingUrl}#${c.productId}`}
-                              className="group flex items-start gap-2 sm:gap-3 h-full rounded-xl border px-2.5 sm:px-3.5 py-2 sm:py-3 transition-all hover:-translate-y-0.5 hover:shadow-md"
+                              className="group flex items-start gap-2 sm:gap-3 h-full rounded-xl border px-2.5 sm:px-3.5 py-2 sm:py-3 lg:py-[clamp(0.3rem,1.2vh,0.75rem)] transition-all hover:-translate-y-0.5 hover:shadow-md"
                               style={{ borderColor: `${theme.bar}40`, background: theme.tint }}
                             >
                               <span
@@ -245,7 +254,7 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
                                 {n + 1}
                               </span>
                               <span className="min-w-0 flex-1">
-                                <span className="block text-[13px] sm:text-sm font-semibold text-[#231815] leading-snug">
+                                <span className="block text-[13px] sm:text-sm lg:text-[clamp(0.72rem,1.75vh,0.875rem)] font-semibold text-[#231815] leading-snug">
                                   {c.label}
                                 </span>
                                 {c.tags && (
@@ -275,7 +284,7 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
                     <div className="pt-1 flex items-stretch gap-2 sm:gap-3">
                       <Link
                         to={listingUrl}
-                        className="inline-flex flex-1 sm:flex-none items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-wide sm:tracking-wider text-white rounded-full shadow-sm transition-colors"
+                        className="inline-flex flex-1 sm:flex-none items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-3 lg:py-[clamp(0.45rem,1.5vh,0.75rem)] text-[11px] sm:text-xs font-semibold uppercase tracking-wide sm:tracking-wider text-white rounded-full shadow-sm transition-colors"
                         style={{ background: theme.bar }}
                         onMouseEnter={(e) => { e.currentTarget.style.background = theme.dark; }}
                         onMouseLeave={(e) => { e.currentTarget.style.background = theme.bar; }}
@@ -286,19 +295,19 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
                       <button
                         type="button"
                         onClick={() => onOpenRfq(brandName)}
-                        className="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 px-3 sm:px-6 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-wide sm:tracking-wider rounded-full border-2 transition-colors cursor-pointer"
+                        className="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 px-3 sm:px-6 py-3 lg:py-[clamp(0.45rem,1.5vh,0.75rem)] text-[11px] sm:text-xs font-semibold uppercase tracking-wide sm:tracking-wider rounded-full border-2 transition-colors cursor-pointer"
                         style={{ color: theme.dark, borderColor: theme.bar }}
                         onMouseEnter={(e) => { e.currentTarget.style.background = theme.tint; }}
                         onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
                       >
-                        Inquire for {brandName.split(/[\s-]/)[0]}
+                        Enquire for {brandName.split(/[\s-]/)[0]}
                       </button>
                     </div>
                   </div>
 
                   {/* Product images */}
                   <div
-                    className={`relative min-h-[200px] sm:min-h-[260px] lg:min-h-[420px] ${imageLeft ? 'lg:order-1' : ''}`}
+                    className={`relative min-h-[200px] sm:min-h-[260px] lg:min-h-0 ${imageLeft ? 'lg:order-1' : ''}`}
                     style={{ background: theme.tint }}
                   >
                     <Link to={listingUrl} aria-label={`Browse ${brandName} products`} className="absolute inset-0 block">
@@ -324,17 +333,24 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
                       onClick={() => setPhoto({ src: brand.featuredImg, title: brandName })}
                       aria-label="View larger photo"
                       title="View larger photo"
-                      className="absolute top-4 right-4 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/90 hover:bg-white text-[#5F524C] border border-[#F1D9CA] shadow-md transition-colors cursor-pointer"
+                      className="absolute top-4 right-4 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/90 hover:bg-white text-[#111111] border border-[#F1D9CA] shadow-md transition-colors cursor-pointer"
                     >
                       <ZoomIn className="w-5 h-5" />
                     </button>
                   </div>
                 </div>
               </article>
+              </div>
+              </section>
             );
           })}
+
+      {/* Complete product-range call to action: 'Please explore our Eshop' + 'Visit our Eshop' */}
+      <section className="py-6 sm:py-8 bg-[#FFFAF6] border-b border-[#F1D9CA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <EshopCta />
         </div>
-      </div>
+      </section>
 
       {/* Photo lightbox */}
       {photo && (
@@ -357,6 +373,6 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
           </div>
         </div>
       )}
-    </section>
+    </>
   );
 };

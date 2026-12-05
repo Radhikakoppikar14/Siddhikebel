@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useParams, useLocation } from 'react-router-dom';
-import { ChevronRight, Package } from 'lucide-react';
+import { ChevronRight, Package, ArrowRight } from 'lucide-react';
 import { BRANDS_DATA, PRODUCTS_CATALOG, ProductItem } from '../data/siddhiData';
 import { BRAND_DETAILS } from '../data/brandDetails';
 import { CroppedVideo } from '../components/CroppedVideo';
 import { BrandIndustries } from '../components/BrandIndustries';
 import { BRAND_INDUSTRIES } from '../data/industries';
-import { brandPath } from '../data/paths';
+import { brandPath, productPath } from '../data/paths';
+import { EshopCta } from '../components/EshopCta';
 
 /** Product photo. If there is no photo yet (or the file is missing) a clean brand-tinted panel is shown instead of a broken image. */
 const ProductImage: React.FC<{ product: ProductItem; color: string; tint: string; dark: string }> = ({ product, color, tint, dark }) => {
@@ -33,6 +34,22 @@ const ProductImage: React.FC<{ product: ProductItem; color: string; tint: string
       onError={() => setFailed(true)}
       style={product.imageZoom ? { transform: `scale(${product.imageZoom})` } : undefined}
       className="no-zoom w-full h-full object-contain p-2"
+    />
+  );
+};
+
+/** Official brand logo placed inside a heading in place of the typed brand name. Falls back to the text if the file is missing. */
+const HeadingLogo: React.FC<{ src: string; name: string }> = ({ src, name }) => {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <span>{name}</span>;
+  return (
+    <img
+      src={src}
+      alt={name}
+      loading="eager"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className="no-zoom block shrink-0 h-[1.25em] w-[4.6em] object-contain object-left"
     />
   );
 };
@@ -106,11 +123,12 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onGoToContact, brandId: br
       {/* About: compact so it fits on one screen */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
         <div className="lg:col-span-8">
-          <h2 className="text-xl sm:text-2xl font-bold font-editorial" style={{ color: brand.colorDark }}>
-            About {brand.name}
+          <h2 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xl sm:text-2xl font-bold font-editorial" style={{ color: brand.colorDark }} aria-label={`About ${brand.name}`}>
+            <span>About</span>
+            <HeadingLogo src={brand.logo} name={brand.name} />
           </h2>
           {(detail?.intro ?? brand.fullDesc).split('\n\n').map((para, i) => (
-            <p key={i} className="mt-2 text-base leading-relaxed text-[#3D332E]">{para}</p>
+            <p key={i} className="mt-2 text-base leading-relaxed text-[#111111]">{para}</p>
           ))}
         </div>
         <div className="lg:col-span-4 flex items-center">
@@ -137,20 +155,34 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onGoToContact, brandId: br
       {/* Catalogue products */}
       {products.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-10">
-          <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#231815]">Featured {brand.name.split(' ')[0]} products</h2>
+          <h2 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-3xl sm:text-4xl font-bold font-editorial text-[#231815]" aria-label={`Featured ${brand.name.split(' ')[0]} products`}>
+            <span>Featured</span>
+            <HeadingLogo src={brand.logo} name={brand.name} />
+            <span>products</span>
+          </h2>
           <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {products.map((p) => (
-              <article key={p.id} id={p.id} className="flex flex-col border border-[#F1D9CA] rounded-md overflow-hidden bg-white scroll-mt-28">
-                <div className="h-52 sm:h-56 bg-white overflow-hidden shrink-0">
-                  <ProductImage product={p} color={brand.color} tint={brand.colorTint} dark={brand.colorDark} />
-                </div>
-                <div className="p-5 flex flex-col flex-1 border-t-4" style={{ borderColor: brand.color }}>
-                  <h3 className="font-bold leading-snug">{p.name}</h3>
-                  <p className="mt-2 text-sm text-[#5F524C] leading-relaxed">{p.shortDesc}</p>
-                </div>
+              <article key={p.id} id={p.id} className="group relative flex flex-col border border-[#F1D9CA] rounded-md overflow-hidden bg-white scroll-mt-28 transition-shadow hover:shadow-lg focus-within:shadow-lg">
+                <Link
+                  to={productPath(p.id)}
+                  aria-label={`${p.name}: view product details`}
+                  className="flex flex-col flex-1 cursor-pointer"
+                >
+                  <div className="h-52 sm:h-56 bg-white overflow-hidden shrink-0">
+                    <ProductImage product={p} color={brand.color} tint={brand.colorTint} dark={brand.colorDark} />
+                  </div>
+                  <div className="p-5 flex flex-col flex-1 border-t-4" style={{ borderColor: brand.color }}>
+                    <h3 className="font-bold leading-snug group-hover:underline">{p.name}</h3>
+                    <p className="mt-2 text-sm text-[#111111] leading-relaxed">{p.shortDesc}</p>
+                    <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: brand.colorDark }}>
+                      View product details <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
               </article>
             ))}
           </div>
+          <EshopCta className="mt-8" />
         </section>
       )}
 

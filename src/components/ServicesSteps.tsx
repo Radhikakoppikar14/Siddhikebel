@@ -5,15 +5,15 @@ import { Ear, ClipboardCheck, Truck, ChevronDown, ChevronRight } from 'lucide-re
 const STEPS = [
   { n: '01', icon: Ear, title: 'We listen first', desc: 'We learn about your application, operating conditions and project needs.' },
   { n: '02', icon: ClipboardCheck, title: 'We help you choose', desc: 'We guide you toward suitable products from our authorised brand portfolio.' },
-  { n: '03', icon: Truck, title: 'We coordinate supply', desc: 'We work to make sourcing and delivery straightforward for your team.' },
+  { n: '03', icon: Truck, title: 'We coordinate supply', desc: 'We work to make sourcing and delivery more convenient for your team.' },
 ];
 
 export const ServiceSteps: React.FC = () => (
   <section id="how-we-support" className="py-10 sm:py-12 bg-white border-b border-[#F1D9CA]">
     <div className="max-w-7xl mx-auto px-4 sm:px-8 text-center">
-      <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-[#5F524C] px-3.5 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA]">How we support you</div>
+      <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-[#111111] px-3.5 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA]">How we support you</div>
       <h2 className="mt-3 text-3xl sm:text-5xl font-normal text-[#231815] font-editorial tracking-tight">Service that starts with understanding.</h2>
-      <p className="mt-3 text-sm text-[#5F524C]">We work alongside your team to make product selection and supply more straightforward.</p>
+      <p className="mt-3 text-sm text-[#111111]">We work alongside your team to make product selection and supply more convenient.</p>
 
       {/* Process infographic: 3 connected steps */}
       <div className="relative mt-12 grid grid-cols-1 md:grid-cols-3 gap-y-6 md:gap-x-8">
@@ -49,7 +49,7 @@ export const ServiceSteps: React.FC = () => (
               {/* step card */}
               <div className="w-full flex-1 rounded-2xl border border-[#F1D9CA] bg-gradient-to-br from-white to-[#FFF1E8] p-6 shadow-xs cursor-default transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-xl group-hover:border-[#D2430F] group-hover:from-[#FFF1E8] group-hover:to-[#FFDCC4]">
                 <h3 className="text-base sm:text-lg font-semibold text-[#231815] group-hover:text-[#D2430F] transition-colors">{s.title}</h3>
-                <p className="mt-2 text-xs sm:text-sm text-[#5F524C] leading-relaxed group-hover:text-[#231815] transition-colors">{s.desc}</p>
+                <p className="mt-2 text-xs sm:text-sm text-[#111111] leading-relaxed group-hover:text-[#231815] transition-colors">{s.desc}</p>
               </div>
 
               {/* downward arrow between steps (mobile) */}

@@ -36,15 +36,15 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             {/* Header Bar */}
             <div className="sticky top-0 bg-[#FFFAF6]/95 backdrop-blur-md px-6 py-4 border-b border-[#F1D9CA] flex items-center justify-between z-10">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#5F524C]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#111111]">
                   {product.brandName}
                 </span>
                 <span className="text-xs text-[#D2430F] mx-2">/</span>
-                <span className="text-xs text-[#5F524C]">{product.category}</span>
+                <span className="text-xs text-[#111111]">{product.category}</span>
               </div>
               <button
                 onClick={onClose}
-                className="p-1.5 rounded-full hover:bg-[#FFF1E8] text-[#5F524C] hover:text-[#231815] transition-colors cursor-pointer"
+                className="p-1.5 rounded-full hover:bg-[#FFF1E8] text-[#111111] hover:text-[#231815] transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -66,7 +66,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     />
                   )}
                   {product.code && (
-                    <div className="mt-4 px-3 py-1 bg-[#FFFAF6] border border-[#F1D9CA] rounded-md text-[11px] font-mono text-[#5F524C]">
+                    <div className="mt-4 px-3 py-1 bg-[#FFFAF6] border border-[#F1D9CA] rounded-md text-[11px] font-mono text-[#111111]">
                       Part: {product.code}
                     </div>
                   )}
@@ -77,20 +77,20 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   <h3 className="text-xl sm:text-2xl font-normal text-[#231815] font-editorial leading-tight">
                     {product.name}
                   </h3>
-                  <p className="text-sm text-[#231815]/80 leading-relaxed font-light">
+                  <p className="text-sm text-[#111111] leading-relaxed font-light">
                     {product.details}
                   </p>
 
                   {/* Certified Standards */}
                   <div className="space-y-1.5 pt-1">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#5F524C]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#111111]">
                       Certifications &amp; Compliances:
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {product.standards.map((std, i) => (
                         <span
                           key={i}
-                          className="px-2.5 py-0.5 text-xs font-medium bg-[#FFF1E8] text-[#5F524C] rounded-md border border-[#F1D9CA]"
+                          className="px-2.5 py-0.5 text-xs font-medium bg-[#FFF1E8] text-[#111111] rounded-md border border-[#F1D9CA]"
                         >
                           {std}
                         </span>
@@ -102,13 +102,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
               {/* Technical Specifications Table */}
               <div className="space-y-3 pt-4 border-t border-[#F1D9CA]">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#5F524C]">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#111111]">
                   Technical Specifications &amp; Electrical Parameters
                 </h4>
                 <div className="bg-white rounded-2xl border border-[#F1D9CA] divide-y divide-[#F1D9CA] overflow-hidden text-xs">
                   {product.specifications.map((spec, idx) => (
                     <div key={idx} className="grid grid-cols-3 p-3">
-                      <span className="font-medium text-[#5F524C] col-span-1">
+                      <span className="font-medium text-[#111111] col-span-1">
                         {spec.label}
                       </span>
                       <span className="text-[#231815] font-mono col-span-2">
@@ -121,13 +121,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
               {/* Modal Actions */}
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#F1D9CA]">
-                <span className="text-xs text-[#5F524C] font-light text-center sm:text-left">
+                <span className="text-xs text-[#111111] font-light text-center sm:text-left">
                   Genuine manufacturer warranty &amp; test certificates provided with every dispatch.
                 </span>
                 <div className="flex items-center gap-3 w-full sm:w-auto">
                   <button
                     onClick={onClose}
-                    className="w-1/2 sm:w-auto px-4 py-2.5 text-xs font-medium text-[#5F524C] hover:text-[#231815] border border-[#F1D9CA] rounded-xl transition-colors cursor-pointer bg-white"
+                    className="w-1/2 sm:w-auto px-4 py-2.5 text-xs font-medium text-[#111111] hover:text-[#231815] border border-[#F1D9CA] rounded-xl transition-colors cursor-pointer bg-white"
                   >
                     Close
                   </button>

@@ -24,7 +24,7 @@ export const IndustryCard: React.FC<{ industry: IndustryItem }> = ({ industry })
       </div>
       <div className="p-5 border-t-4 border-[#D2430F]">
         <h3 className="text-lg font-bold text-[#231815] leading-snug">{industry.name}</h3>
-        <p className="mt-2 text-sm text-[#5F524C] leading-relaxed">{industry.desc}</p>
+        <p className="mt-2 text-sm text-[#111111] leading-relaxed">{industry.desc}</p>
       </div>
     </article>
   );

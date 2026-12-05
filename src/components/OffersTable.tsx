@@ -21,7 +21,7 @@ export const OffersTable: React.FC<OffersTableProps> = ({ onOpenRfq }) => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#5F524C] mb-2 px-3 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA] inline-block">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#111111] mb-2 px-3 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA] inline-block">
               <Tag className="w-3.5 h-3.5 text-[#D2430F]" />
               <span>Special Factory Stock Lot</span>
             </div>
@@ -29,7 +29,7 @@ export const OffersTable: React.FC<OffersTableProps> = ({ onOpenRfq }) => {
               Products On Special Offer
             </h2>
           </div>
-          <p className="text-sm text-[#5F524C] max-w-md font-light">
+          <p className="text-sm text-[#111111] max-w-md font-light">
             Discounted inventory available for immediate dispatch from our Bangalore warehouse while stocks last.
           </p>
         </div>
@@ -43,10 +43,10 @@ export const OffersTable: React.FC<OffersTableProps> = ({ onOpenRfq }) => {
           <div className="absolute top-0 right-0 w-80 h-80 bg-[#FFF1E8] rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#5F524C]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#111111]">
                 Customer Notice
               </span>
-              <p className="text-sm text-[#5F524C] font-light leading-relaxed">
+              <p className="text-sm text-[#111111] font-light leading-relaxed">
                 Dear Customers, greetings… We are pleased to offer the below list of items with a very special rates, this offer is valid till the stock is available, we request you to kindly select the items required and send us your requirement or order for confirmation on the stock status.
               </p>
             </div>
@@ -97,7 +97,7 @@ export const OffersTable: React.FC<OffersTableProps> = ({ onOpenRfq }) => {
                   <th className="py-3.5 px-4">Brand</th>
                   <th className="py-3.5 px-4">Packing / Unit</th>
                   <th className="py-3.5 px-4">Stock Status</th>
-                  <th className="py-3.5 px-4 text-right">Inquiry</th>
+                  <th className="py-3.5 px-4 text-right">Enquiry</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F1D9CA]/60 font-light text-[#231815]">
@@ -117,7 +117,7 @@ export const OffersTable: React.FC<OffersTableProps> = ({ onOpenRfq }) => {
                       <td className="py-3.5 px-4 font-medium text-[#231815] max-w-sm">
                         {item.description}
                       </td>
-                      <td className="py-3.5 px-4 text-[#5F524C] font-semibold">
+                      <td className="py-3.5 px-4 text-[#111111] font-semibold">
                         {item.brand}
                       </td>
                       <td className="py-3.5 px-4">
@@ -125,7 +125,7 @@ export const OffersTable: React.FC<OffersTableProps> = ({ onOpenRfq }) => {
                       </td>
                       <td className="py-3.5 px-4">
                         <span className="inline-flex items-center gap-1 text-[#231815] font-medium">
-                          <CheckCircle className="w-3.5 h-3.5 text-[#5F524C]" />
+                          <CheckCircle className="w-3.5 h-3.5 text-[#111111]" />
                           <span>{item.status}</span>
                         </span>
                       </td>
@@ -148,11 +148,11 @@ export const OffersTable: React.FC<OffersTableProps> = ({ onOpenRfq }) => {
           </div>
 
           {/* Terms & Conditions Footer */}
-          <div className="bg-[#FFFAF6] p-4 sm:p-6 border-t border-[#F1D9CA] text-xs text-[#5F524C] space-y-2">
+          <div className="bg-[#FFFAF6] p-4 sm:p-6 border-t border-[#F1D9CA] text-xs text-[#111111] space-y-2">
             <span className="font-semibold text-[#231815] uppercase tracking-wider text-[11px]">
               Terms &amp; Conditions:
             </span>
-            <ul className="list-disc list-inside space-y-1 text-[#5F524C] font-light">
+            <ul className="list-disc list-inside space-y-1 text-[#111111] font-light">
               <li>The above special Prices are discounted; GST Extra as applicable.</li>
               <li>Payment 100% through bank transfer along with the order after confirmation.</li>
               <li>Delivery: Free Delivery to Bangalore urban and industrial area.</li>

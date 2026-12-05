@@ -32,7 +32,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = () => {
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.55 }}
           >
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-[#5F524C] mb-2 px-3 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA]">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-[#111111] mb-2 px-3 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA]">
               <Sparkles className="w-3.5 h-3.5 text-[#D2430F]" />
               <span>Proven Industrial Field Projects</span>
             </div>
@@ -69,7 +69,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = () => {
                         <img
                           src={project.image}
                           alt={project.title}
-                          className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500"
+                          className={`w-full h-full group-hover/img:scale-105 transition-transform duration-500 object-contain bg-white p-1`}
                           referrerPolicy="no-referrer"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#FFFAF6]/70 via-transparent to-transparent opacity-60 group-hover/img:opacity-80 transition-opacity" />
@@ -81,7 +81,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = () => {
 
                         {/* Zoom Indicator */}
                         <div className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#FFFAF6]/90 backdrop-blur-xs text-[#231815] text-[11px] font-medium rounded-full opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-center gap-1 shadow-sm border border-[#F1D9CA]">
-                          <ZoomIn className="w-3 h-3 text-[#5F524C]" />
+                          <ZoomIn className="w-3 h-3 text-[#111111]" />
                           <span>Inspect</span>
                         </div>
                       </div>
@@ -92,7 +92,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = () => {
                           {project.title}
                         </h3>
 
-                        <p className="text-xs sm:text-base text-[#3D332E] leading-relaxed line-clamp-4 sm:line-clamp-none">
+                        <p className="text-xs sm:text-base text-[#111111] leading-relaxed line-clamp-4 sm:line-clamp-none">
                           {project.summary}
                         </p>
 
@@ -151,10 +151,10 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = () => {
                     {selectedProject.title}
                   </h3>
                   {selectedProject.clients && (
-                    <p className="text-xs text-[#5F524C] font-medium">Clients: {selectedProject.clients}</p>
+                    <p className="text-xs text-[#111111] font-medium">Clients: {selectedProject.clients}</p>
                   )}
                 </div>
-                <p className="text-xs sm:text-sm text-[#5F524C] font-light leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#111111] font-light leading-relaxed">
                   {selectedProject.summary}
                 </p>
 

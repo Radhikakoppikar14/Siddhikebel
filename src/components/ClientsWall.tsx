@@ -115,14 +115,14 @@ export const ClientsWall: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 mb-10">
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#5F524C] px-3.5 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA] mb-3">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#111111] px-3.5 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA] mb-3">
             <Building2 className="w-3.5 h-3.5 text-[#D2430F]" />
             <span>Trusted by industry</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-normal text-[#231815] font-editorial tracking-tight">
             Our Clients
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-[#5F524C] font-light max-w-3xl mx-auto">
+          <p className="mt-4 text-sm sm:text-base text-[#111111] font-light max-w-3xl mx-auto">
             We are committed to provide safe industrial solutions to India's foremost engineering, automotive, defense, and manufacturing leaders.
           </p>
 
@@ -159,12 +159,12 @@ export const ClientsWall: React.FC = () => {
           {items.map((client, idx) => (
             <div
               key={`${client.name}-${idx}`}
-              className="group relative bg-white rounded-2xl border border-[#F1D9CA] hover:border-[#5F524C] hover:shadow-xl px-3 py-2 w-40 sm:w-48 h-28 flex flex-col items-center justify-center transition-[border-color,box-shadow] duration-300 overflow-hidden shrink-0 cursor-pointer"
+              className="group relative bg-white rounded-2xl border border-[#F1D9CA] hover:border-[#111111] hover:shadow-xl px-3 py-2 w-40 sm:w-48 h-28 flex flex-col items-center justify-center transition-[border-color,box-shadow] duration-300 overflow-hidden shrink-0 cursor-pointer"
             >
               <div className="h-12 w-full flex items-center justify-center px-6">
                 <TrimmedLogo src={client.logo} alt={client.name} />
               </div>
-              <span className="mt-2 block w-full text-center text-[10px] font-medium text-[#5F524C] truncate">{client.name}</span>
+              <span className="mt-2 block w-full text-center text-[10px] font-medium text-[#111111] truncate">{client.name}</span>
             </div>
           ))}
         </div>

@@ -22,7 +22,7 @@ export const IndustriesPage: React.FC = () => {
               <h2 className="text-2xl sm:text-3xl font-normal text-[#231815] font-editorial">
                 Industries
               </h2>
-              <p className="text-sm sm:text-base text-[#5F524C] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#111111] leading-relaxed">
                 Products and support for the industries we serve.
               </p>
             </div>

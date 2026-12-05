@@ -7,7 +7,7 @@ import { brandPath, servicePath } from '../data/paths';
 // Card text per brand (from the brand & product category requirements document)
 const BRAND_COPY: Record<string, { title: string; desc: string }> = {
   lapp: { title: 'Cables & Wiring Solutions', desc: 'Power, control, data and communication cables, single-core wires, cable glands, conduit systems and domestic wiring solutions for industrial and commercial applications.' },
-  eaton: { title: 'Switchgear & Control', desc: 'Complete switchgear and electrical control solutions, including circuit protection, motor protection, contactors, vacuum circuit breakers and UPS systems for industrial and commercial applications.' },
+  eaton: { title: 'Switchgear & Control', desc: 'Complete switchgear and electrical control solutions, including circuit protection, motor protection, contacts and relays, vacuum circuit breakers and UPS systems for industrial and commercial applications.' },
   partex: { title: 'Identification & Marking Systems', desc: 'Professional cable and wire identification solutions, marking machines, labels, cable ties, tools and accessories for electrical panels and industrial applications.' },
   mennekes: { title: 'Industrial Power Connections', desc: 'Industrial electrical plugs, sockets, panel-mounted receptacles, inlets and fused, switched and interlocked power connection solutions.' },
 };
@@ -25,7 +25,7 @@ const BRAND_CATS: Record<string, Cat[]> = {
     { id: 'lapp-domestic', label: 'Domestic / House Wiring', img: '/images/lapp/domestic-house-wiring.webp' },
   ],
   eaton: [
-    { id: 'eaton-contactors', label: 'Contactors', img: '/images/eaton/contactor.png' },
+    { id: 'eaton-contactors', label: 'Contacts and Relays', img: '/images/eaton/contactor.png' },
     { id: 'eaton-mccb', label: 'MCCB', img: '/images/eaton/mccb-nzm.png' },
     { id: 'eaton-mcb', label: 'MCB', img: '/images/eaton/mcb-xpole-pls6.png' },
     { id: 'eaton-pkz', label: 'MPCB', img: '/images/eaton/mpcb-pkz.png' },
@@ -60,7 +60,7 @@ const ALLIED = [
 
 interface BrandSelectorProps {
   onSelectBrand: (brandId: string) => void;
-  // kept for compatibility with existing pages; the brand cards no longer open the inquiry modal
+  // kept for compatibility with existing pages; the brand cards no longer open the enquiry modal
   onOpenRfq?: (brandName?: string) => void;
 }
 
@@ -81,7 +81,7 @@ export const BrandSelector: React.FC<BrandSelectorProps> = ({ onSelectBrand, onO
               <br className="hidden sm:block" />{' '}
               <span className="text-[#D2430F]">Broader industrial solutions.</span>
             </h2>
-            <p className="mt-4 max-w-xl text-sm sm:text-base text-[#5F524C] leading-relaxed">
+            <p className="mt-4 max-w-xl text-sm sm:text-base text-[#111111] leading-relaxed">
               Authorised ranges from LAPP, Eaton, Partex and MENNEKES—alongside allied product sourcing, OEM requirement support and project handling.
             </p>
           </div>
@@ -99,7 +99,7 @@ export const BrandSelector: React.FC<BrandSelectorProps> = ({ onSelectBrand, onO
                 </span>
                 <span>
                   <span className="block text-sm font-semibold text-[#231815]">{item.title}</span>
-                  <span className="block text-xs text-[#5F524C]">{item.desc}</span>
+                  <span className="block text-xs text-[#111111]">{item.desc}</span>
                 </span>
               </li>
             ))}
@@ -139,7 +139,7 @@ export const BrandSelector: React.FC<BrandSelectorProps> = ({ onSelectBrand, onO
 
                 {/* Title, description, categories and button sit on shared rows, so all four cards line up */}
                 <h3 className="px-3 sm:px-4 pt-3 sm:pt-4 text-base sm:text-lg font-semibold text-[#231815] leading-snug">{BRAND_COPY[brand.id]?.title}</h3>
-                <p className="px-3 sm:px-4 pt-2 text-xs sm:text-sm text-[#5F524C] leading-relaxed line-clamp-4 sm:line-clamp-none">{BRAND_COPY[brand.id]?.desc}</p>
+                <p className="px-3 sm:px-4 pt-2 text-xs sm:text-sm text-[#111111] leading-relaxed line-clamp-4 sm:line-clamp-none">{BRAND_COPY[brand.id]?.desc}</p>
 
                 {/* Product categories: each row opens that product on the brand's listing page */}
                 <ul className="px-3 sm:px-4 pt-3 sm:pt-4 grid grid-cols-2 gap-1.5 sm:gap-2 content-start">
@@ -155,7 +155,7 @@ export const BrandSelector: React.FC<BrandSelectorProps> = ({ onSelectBrand, onO
                           style={{ color: brand.colorDark, borderColor: `${accent}88` }}
                         >
                           {c.label}
-                          {c.sub && <span className="block text-[10px] font-normal text-[#5F524C]">{c.sub}</span>}
+                          {c.sub && <span className="block text-[10px] font-normal text-[#111111]">{c.sub}</span>}
                         </span>
                       </Link>
                     </li>
@@ -246,10 +246,10 @@ export const BrandSelector: React.FC<BrandSelectorProps> = ({ onSelectBrand, onO
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="text-[11px] font-bold tabular-nums text-[#A8340A]">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="text-[10px] font-bold tracking-widest text-[#5F524C]">{a.tag}</span>
+                      <span className="text-[10px] font-bold tracking-widest text-[#111111]">{a.tag}</span>
                     </div>
                     <h4 className="mt-1 text-sm sm:text-lg font-semibold text-[#231815] leading-snug group-hover:text-[#D2430F] transition-colors">{a.title}</h4>
-                    <p className="mt-1 text-[11px] sm:text-[13px] text-[#5F524C] leading-relaxed line-clamp-3 sm:line-clamp-none">{a.desc}</p>
+                    <p className="mt-1 text-[11px] sm:text-[13px] text-[#111111] leading-relaxed line-clamp-3 sm:line-clamp-none">{a.desc}</p>
                     <span className="mt-2 inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-[#D2430F]">Learn more <ArrowUpRight className="w-3.5 h-3.5" /></span>
                   </div>
                 </li>

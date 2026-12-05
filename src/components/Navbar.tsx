@@ -170,7 +170,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal, onReplayIntr
                 onMouseEnter={() => setProductsDropdownOpen(true)}
                 onMouseLeave={() => setProductsDropdownOpen(false)}
               >
-                <DesktopNavLink to="/products.html" forceActive={location.pathname.startsWith('/products')}>
+                <DesktopNavLink to="/products.html" forceActive={location.pathname.startsWith('/product')}>
                   <span className="inline-flex items-center gap-1.5 leading-6">
                     <span>Products</span>
                     <motion.span
@@ -234,7 +234,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal, onReplayIntr
                             />
                             <span className="leading-tight flex-1">
                               Allied Products &amp; Services
-                              <span className="block text-[11px] font-normal text-[#5F524C]">Earthing, LED, LT &amp; HT cables, MRO</span>
+                              <span className="block text-[11px] font-normal text-[#111111]">Earthing, LED, LT &amp; HT cables, MRO</span>
                             </span>
                             <span className="text-[#D2430F] transition-transform duration-200 group-hover/allied:translate-x-0.5">→</span>
                           </Link>
@@ -297,8 +297,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal, onReplayIntr
                       end={item.to === '/index.html' || item.to.includes('#')}
                       onClick={() => setMobileMenuOpen(false)}
                       className={({ isActive }) =>
-                        `block py-2.5 border-b border-[#F1D9CA]/60 transition-all duration-200 hover:pl-2 hover:text-[#5F524C] ${
-                          (isActive || (item.to === '/products.html' && location.pathname.startsWith('/products'))) && !item.to.includes('#') ? 'text-[#D2430F] font-semibold pl-2 border-l-2 border-l-[#D2430F]' : ''
+                        `block py-2.5 border-b border-[#F1D9CA]/60 transition-all duration-200 hover:pl-2 hover:text-[#111111] ${
+                          (isActive || (item.to === '/products.html' && location.pathname.startsWith('/product'))) && !item.to.includes('#') ? 'text-[#D2430F] font-semibold pl-2 border-l-2 border-l-[#D2430F]' : ''
                         }`
                       }
                     >
@@ -315,11 +315,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal, onReplayIntr
                     <button
                       onClick={() => {
                         setMobileMenuOpen(false);
-                        onOpenContactModal('Mobile Inquiry');
+                        onOpenContactModal('Mobile Enquiry');
                       }}
-                      className="w-full py-2.5 text-xs font-medium uppercase tracking-wider text-[#5F524C] bg-[#FFF1E8] border border-[#F1D9CA] hover:bg-[#F1D9CA] rounded-xl text-center cursor-pointer"
+                      className="w-full py-2.5 text-xs font-medium uppercase tracking-wider text-[#111111] bg-[#FFF1E8] border border-[#F1D9CA] hover:bg-[#F1D9CA] rounded-xl text-center cursor-pointer"
                     >
-                      Instant Inquiry
+                      Instant Enquiry
                     </button>
                   )}
                 </div>

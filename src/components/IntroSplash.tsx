@@ -104,7 +104,7 @@ export const IntroSplash: React.FC<IntroSplashProps> = ({ onFinish }) => {
                 className="w-32 sm:w-44 h-[1px] bg-gradient-to-r from-transparent via-[#F1D9CA]/60 to-transparent mx-auto"
               />
 
-              <p className="text-xs sm:text-sm uppercase tracking-[0.26em] text-[#5F524C] font-medium">
+              <p className="text-xs sm:text-sm uppercase tracking-[0.26em] text-[#111111] font-medium">
                 Corporation Private Limited
               </p>
             </motion.div>

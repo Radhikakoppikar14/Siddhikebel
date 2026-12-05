@@ -27,7 +27,7 @@ export const ALLIED_SERVICES: AlliedService[] = [
       'Exothermic welding for low-impedance permanent bonding',
     ],
     usedIn: ['Industrial plants', 'Laboratories', 'Commercial buildings'],
-    image: '/images/gallery/grounding.jpg',
+    image: '/images/gallery/earthing-compound-electrode.jpg',
   },
   {
     slug: 'led-retrofits',

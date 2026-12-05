@@ -51,7 +51,7 @@ export const AlliedServicePage: React.FC<AlliedServicePageProps> = ({ onOpenRfq,
                 <h2 className="mt-3 text-2xl sm:text-4xl font-editorial text-[#231815] leading-tight">
                   {service.subtitle}
                 </h2>
-                <p className="mt-3 text-base text-[#3D332E] leading-relaxed">{service.intro}</p>
+                <p className="mt-3 text-base text-[#111111] leading-relaxed">{service.intro}</p>
               </div>
 
               {service.highlights && service.highlights.length > 0 && (
@@ -138,7 +138,7 @@ export const AlliedServicePage: React.FC<AlliedServicePageProps> = ({ onOpenRfq,
                     loading="lazy"
                     decoding="async"
                     onError={() => setImageFailed(true)}
-                    className="no-zoom w-full h-64 sm:h-80 lg:h-[420px] object-cover"
+                    className={`no-zoom w-full h-64 sm:h-80 lg:h-[420px] object-contain bg-white`}
                   />
                 )}
               </div>

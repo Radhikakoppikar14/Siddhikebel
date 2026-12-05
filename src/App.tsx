@@ -16,6 +16,7 @@ import { HomePage } from './pages/HomePage';
 // Home loads right away; every other page is downloaded only when it is opened
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const BrandPage = lazy(() => import('./pages/BrandPage').then((m) => ({ default: m.BrandPage })));
+const ProductPage = lazy(() => import('./pages/ProductPage').then((m) => ({ default: m.ProductPage })));
 const ProductsPage = lazy(() => import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage })));
 const IndustriesPage = lazy(() => import('./pages/IndustriesPage').then((m) => ({ default: m.IndustriesPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
@@ -24,9 +25,10 @@ const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then((m) => ({ de
 const AlliedPage = lazy(() => import('./pages/AlliedPage').then((m) => ({ default: m.AlliedPage })));
 const AlliedServicePage = lazy(() => import('./pages/AlliedServicePage').then((m) => ({ default: m.AlliedServicePage })));
 
-import { ProductItem, BRANDS_DATA } from './data/siddhiData';
+import { ProductItem, BRANDS_DATA, PRODUCTS_CATALOG } from './data/siddhiData';
 import { ALLIED_SERVICES } from './data/alliedServices';
-import { PATHS, brandPath, servicePath } from './data/paths';
+import { VIDEO_THUMB } from './data/video';
+import { PATHS, brandPath, servicePath, productPath } from './data/paths';
 
 // Old clean addresses (/products/lapp, /services/lt-ht-cables) now go to the .html address, keeping any #section
 const LegacyBrandRedirect: React.FC = () => {
@@ -47,7 +49,7 @@ if (typeof window !== 'undefined') {
     img.src = b.logo;
   });
   const thumb = new Image();
-  thumb.src = 'https://i.ytimg.com/vi/e3a0qpri5NA/maxresdefault.jpg';
+  thumb.src = VIDEO_THUMB;
 }
 
 function AppContent() {
@@ -136,6 +138,15 @@ function AppContent() {
                 />
               ))}
 
+              {/* /product_lapp-power-control.html ... one detail page for every featured product card */}
+              {PRODUCTS_CATALOG.map((p) => (
+                <Route
+                  key={p.id}
+                  path={productPath(p.id)}
+                  element={<ProductPage productId={p.id} onGoToContact={handleOpenContactModal} />}
+                />
+              ))}
+
               <Route path={PATHS.industries} element={<IndustriesPage />} />
               <Route path={PATHS.contact} element={<ContactPage />} />
               <Route path={PATHS.services} element={<ServicesPage onOpenRfq={handleOpenContactModal} />} />
@@ -166,7 +177,7 @@ function AppContent() {
               {/* Home page address is index.html, same as the original live site; "/" goes there */}
               <Route path="/" element={<Navigate to={PATHS.home} replace />} />
 
-              {/* RFQ site / products on offer: left as before for now (goes to Home) */}
+              {/* Old RFQ / products-on-offer addresses: go to Home (the Eshop opens from the 'Visit our Eshop' buttons) */}
               <Route path="/products-on-offer" element={<Navigate to={PATHS.home} replace />} />
               <Route path="/products-on-offer.html" element={<Navigate to={PATHS.home} replace />} />
               <Route path="/offers" element={<Navigate to={PATHS.home} replace />} />
@@ -185,7 +196,7 @@ function AppContent() {
       {/* Floating Animated Back to Top Object */}
       <FloatingArrow />
 
-      {/* Technical Specifications Sheet (inquiry opens Contact Modal) */}
+      {/* Technical Specifications Sheet (enquiry opens Contact Modal) */}
       <ProductModal
         product={activeProductForSpecs}
         onClose={() => setActiveProductForSpecs(null)}

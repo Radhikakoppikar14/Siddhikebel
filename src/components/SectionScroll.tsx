@@ -73,11 +73,14 @@ export const SectionScroll = () => {
       const avail = vh - offset; // visible height below the sticky header
       // Where to stop for each section: short sections are centred so the WHOLE
       // section is visible; tall sections stop at their top edge.
-      const tops = getTargets().map((el) => {
+      const tops = getTargets().map((el, i) => {
         const r = el.getBoundingClientRect();
         const top = r.top + y - offset;
         const h = r.height;
-        const snap = h < avail ? top - (avail - h) / 2 : top;
+        // The first section (the home hero) always lands at the very top of the page, so the contact bar
+        // and the navbar are never scrolled half out of view.
+        const firstAtTop = i === 0 && r.top + y < vh * 0.4;
+        const snap = firstAtTop ? 0 : h < avail ? top - (avail - h) / 2 : top;
         return {
           top: Math.min(maxY, Math.max(0, Math.round(snap))),
           bottom: r.bottom + y,
