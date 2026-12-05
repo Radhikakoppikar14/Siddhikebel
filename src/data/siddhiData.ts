@@ -110,7 +110,7 @@ export const BRANDS_DATA: BrandInfo[] = [
     name: "LAPP",
     shortDesc: "Power, control, data and communication cables, single-core wires, cable glands, conduit systems and domestic wiring solutions for industrial and commercial applications.",
     fullDesc:
-      "LAPP is a global leader in integrated solutions and branded products for cable and connection technology. Headquartered in Stuttgart, Germany, it has over 65 years of experience, 5,500+ employees and a presence in 152 countries.\n\nLAPP India began operations in the year 1996, serving 12,000+ customers and having Manufacturing facility at Bengaluru, Bhopal and Dharuhera. We supply ÖLFLEX® control cables, UNITRONIC® data cables, ETHERLINE® Ethernet cables, SKINTOP® cable glands, EPIC® connectors and SILVYN® conduits.",
+      "LAPP is a global leader in integrated solutions and branded products for cable and connection technology. Headquartered in Stuttgart, Germany, it has over 65 years of experience, 5,500+ employees and a presence in 152 countries.\n\nLAPP India began operations in the year 1996, serving 12,000+ customers and having Manufacturing facility at Bengaluru, Bhopal and Dharuhera. Product range: ÖLFLEX® control cables, UNITRONIC® data cables, ETHERLINE® Ethernet cables, SKINTOP® cable glands, EPIC® connectors and SILVYN® conduits.",
     logo: "/images/clients/lapp.png",
     featuredImg: "/images/brands/lapp.jpg",
     aboutImg: "/images/brands/lapp-about.jpg",

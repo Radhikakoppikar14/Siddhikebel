@@ -19,13 +19,13 @@ export const BRAND_DETAILS: Record<string, BrandDetail> = {
   lapp: {
     // Exact text supplied by Siddhi (December 2026). Please confirm punctuation and capitalisation before publishing.
     intro:
-      "LAPP India began operations in the year 1996, serving 12,000+ customers and having Manufacturing facility at Bengaluru, Bhopal and Dharuhera.",
+      "LAPP India began operations in the year 1996, serving 12,000+ customers and having Manufacturing facility at Bengaluru, Bhopal and Dharuhera.\n\nProduct range: ÖLFLEX® control cables, UNITRONIC® data cables, ETHERLINE® Ethernet cables, SKINTOP® cable glands, EPIC® connectors and SILVYN® conduits.",
     sections: [],
   },
 
   eaton: {
     intro:
-      "Eaton is a power management company doing business in more than 160 countries, with over 92,000 employees and a history that goes back to 1911. Its electrical business covers power distribution, power quality, control and automation, power monitoring and energy management products and services.\n\nWe supply Eaton’s range for industrial and commercial applications: contacts and relays, MCCB, MPCB, ACB and VCB circuit breakers, Bussmann fuses and UPS systems, helping plants and panel builders protect, control and manage their electrical power.",
+      "Eaton is a power management company doing business in more than 160 countries, with over 92,000 employees and a history that goes back to 1911. Its electrical business covers power distribution, power quality, control and automation, power monitoring and energy management products and services.\n\nProduct range: contacts and relays, MCCB, MPCB, ACB and VCB circuit breakers, Bussmann fuses and UPS systems for industrial and commercial applications, helping plants and panel builders protect, control and manage their electrical power.",
     sections: [
       {
         title: "RMQ 22.5 mm Pilot Devices",
@@ -119,13 +119,13 @@ export const BRAND_DETAILS: Record<string, BrandDetail> = {
 
   partex: {
     intro:
-      "Partex is a family-owned marking company that has led industrial marking systems for over 75 years. Founded in Sweden in 1948, it makes products for the identification of wires, cables, pipes and components, helping to raise efficiency and safety from the individual electrician to the world’s largest companies.\n\nWe supply Partex marking machines, labels, cable ties, tools and cable accessories, with Partex Marking Systems India based in Bengaluru since 2012 to support Indian industry.",
+      "Partex is a family-owned marking company that has led industrial marking systems for over 75 years. Founded in Sweden in 1948, it makes products for the identification of wires, cables, pipes and components, helping to raise efficiency and safety from the individual electrician to the world’s largest companies.\n\nProduct range: marking machines, labels, cable ties, tools and cable accessories, with Partex Marking Systems India based in Bengaluru since 2012 to support Indian industry.",
     sections: [],
   },
 
   mennekes: {
     intro:
-      "MENNEKES is a family-owned German company, founded in 1935 and headquartered in Kirchhundem, with about 1,600 employees and customers in more than 90 countries. It is known for industrial plugs and sockets and for e-mobility charging solutions, built to transfer high currents safely and economically.\n\nWe supply MENNEKES CEE industrial plugs, receptacles, connectors, interlocked units and panel-mounted inlets for demanding industrial environments.",
+      "MENNEKES is a family-owned German company, founded in 1935 and headquartered in Kirchhundem, with about 1,600 employees and customers in more than 90 countries. It is known for industrial plugs and sockets and for e-mobility charging solutions, built to transfer high currents safely and economically.\n\nProduct range: CEE industrial plugs, receptacles, connectors, interlocked units and panel-mounted inlets for demanding industrial environments.",
     sections: [
       {
         title: "Heat-resistant contact carriers",

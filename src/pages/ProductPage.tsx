@@ -6,6 +6,7 @@ import { getIndustriesForBrand } from '../data/industries';
 import { brandPath, productPath } from '../data/paths';
 import { ESHOP_URL } from '../components/RfqButton';
 import { EshopCta } from '../components/EshopCta';
+import { PRODUCT_POINTS } from '../data/productPoints';
 
 interface ProductPageProps {
   /** Set by the /product_<id>.html routes */
@@ -33,7 +34,13 @@ export const ProductPage: React.FC<ProductPageProps> = ({ productId: productIdPr
 
   const related = PRODUCTS_CATALOG.filter((p) => p.brandId === brand.id && p.id !== product.id);
   const applications = getIndustriesForBrand(brand.id).map((i) => i.name);
-  const points = toPoints(product.details);
+  const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const shortNorm = norm(product.shortDesc ?? '');
+  // Do not repeat the intro sentence as a bullet
+  const points = PRODUCT_POINTS[product.id] ?? toPoints(product.details).filter((t) => {
+    const n = norm(t);
+    return n !== shortNorm && !(shortNorm && shortNorm.includes(n));
+  });
   const overview: { label: string; value: string }[] = [
     { label: 'Brand', value: brand.name },
     { label: 'Product group', value: product.category },
