@@ -162,9 +162,11 @@ const Thumb: React.FC<{ src: string; alt: string; to: string; contain?: boolean 
 
 interface Props {
   onOpenRfq: (productName?: string) => void;
+  /** Optional content that follows the brands (e.g. 'Why LAPP, Eaton and Partex'). It slides over Mennekes together with the Eshop strip. */
+  children?: React.ReactNode;
 }
 
-export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
+export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq, children }) => {
   const [photo, setPhoto] = useState<{ src: string; title: string } | null>(null);
 
   // Each brand is its own full-screen section on laptops/desktops (one view each): LAPP -> Eaton -> Partex -> Mennekes.
@@ -179,6 +181,8 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
   // Real height each card needs (so a card taller than the screen is never clipped)
   const [needH, setNeedH] = useState<number[]>([]);
   const stacked = fitH !== undefined;
+  // With following content, the Eshop strip + that content slide over Mennekes like the other brand cards do.
+  const hasCover = stacked && !!children;
 
   useEffect(() => {
     const measure = () => {
@@ -204,7 +208,7 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
         cards.map((card) => {
           const body = card.querySelector<HTMLElement>('[data-stack-body]');
           const cs = getComputedStyle(card);
-          return (body ? body.offsetHeight : 0) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 1;
+          return (body ? body.scrollHeight : 0) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
         }),
       );
     };
@@ -213,6 +217,8 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
     cards.forEach((c) => {
       const body = c.querySelector<HTMLElement>('[data-stack-body]');
       if (body) ro.observe(body);
+      const art = c.querySelector<HTMLElement>('article');
+      if (art) ro.observe(art);
     });
     return () => ro.disconnect();
   }, [stacked, fitH]);
@@ -221,9 +227,10 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
   // If a card's content is taller than that space (short laptop screens), the content is scaled down just enough to fit.
   const avail = Math.max(300, vh - headerH);
   const maxNeed = needH.length ? Math.max(...needH) : 0;
-  const cardHeight = (_i: number) => (maxNeed > 0 ? Math.min(maxNeed, avail) : (fitH ?? 0));
+  // Each card fills the whole view under the header (its image and text stretch to fit), so no empty space is left around it.
+  const cardHeight = (_i: number) => avail;
   const pinTop = (_i: number) => headerH;
-  const fit = maxNeed > avail ? avail / maxNeed : 1;
+  const fit = maxNeed > avail + 2 ? avail / maxNeed : 1;
   // Hold: each brand stays completely visible and frozen for this much extra scrolling (about 2-3 seconds of normal wheel
   // scrolling) before the next brand starts to slide over it.
   const HOLD_PX = Math.round(avail * 0.8);
@@ -233,6 +240,7 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
     if (!stack || !stacked) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cards = Array.from(stack.querySelectorAll<HTMLElement>('[data-stack-card]'));
+    const cover = stack.querySelector<HTMLElement>('[data-stack-cover]');
     const bodies = cards.map((c) => c.querySelector<HTMLElement>('[data-stack-body]'));
     let raf = 0;
 
@@ -240,19 +248,20 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
       raf = 0;
       cards.forEach((card, i) => {
         const body = bodies[i];
-        const next = cards[i + 1];
+        const next = cards[i + 1] ?? cover;
         if (!body) return;
         if (!next || reduce) {
           body.style.transform = fit < 1 ? `scale(${fit})` : '';
-          body.style.opacity = '';
+          body.style.filter = '';
           return;
         }
         // 0 while the next card is still below, 1 once it fully covers this one
         const dist = next.getBoundingClientRect().top - pinTop(i);
         const p = Math.min(1, Math.max(0, 1 - dist / cardHeight(i)));
-        const sc = fit * (1 - 0.06 * p);
+        // the covered card clearly shrinks and darkens as the next brand slides over it
+        const sc = fit * (1 - 0.1 * p);
         body.style.transform = sc < 1 ? `scale(${sc})` : '';
-        body.style.opacity = p > 0 ? String(1 - 0.45 * p) : '';
+        body.style.filter = p > 0 ? `brightness(${1 - 0.45 * p})` : '';
       });
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
@@ -264,7 +273,12 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
       window.removeEventListener('resize', onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [stacked, fitH, headerH, vh, needH, fit]);
+  }, [stacked, hasCover, fitH, headerH, vh, needH, fit]);
+
+  // Cards share ONE sticky containing block with the cover when there is following content; otherwise they get their own wrapper
+  // so the compact Eshop strip never overlaps Mennekes.
+  const PinsWrap: React.ElementType = hasCover ? React.Fragment : 'div';
+  const pinsProps = hasCover ? {} : { 'data-card-pins': '', className: 'bg-white', style: { display: 'flow-root' } };
 
   return (
     <>
@@ -289,6 +303,9 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
                 </div>
         </div>
       </div>
+      {/* Pinned brand cards. This wrapper is the sticky containing block, so the cards un-pin right after Mennekes
+          and the compact Eshop strip below it never gets overlapped. */}
+      <PinsWrap {...pinsProps}>
           {BLOCKS.map((b, i) => {
             const brand = BRANDS_DATA.find((x) => x.id === b.brandId);
             if (!brand) return null;
@@ -305,24 +322,25 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
               <section
                 key={b.brandId}
                 data-stack-card
-                className={`brand-snap bg-white border-b border-[#F1D9CA] ${stacked ? 'flex flex-col justify-start pt-2 pb-0 rounded-t-2xl shadow-[0_-14px_30px_-10px_rgba(35,24,21,0.3)]' : 'py-5 sm:py-6 lg:py-[clamp(0.5rem,1.8vh,1.5rem)] lg:flex lg:flex-col lg:justify-center'}`}
+                className={`brand-snap bg-white border-b border-[#F1D9CA] ${stacked ? 'flex flex-col justify-start pt-2 pb-2 rounded-t-2xl shadow-[0_-14px_30px_-10px_rgba(35,24,21,0.3)]' : 'py-5 sm:py-6 lg:py-[clamp(0.5rem,1.8vh,1.5rem)] lg:flex lg:flex-col lg:justify-center'}`}
                 style={
                   stacked
                     ? {
                         position: 'sticky',
                         top: pinTop(i),
                         height: cardHeight(i),
-                        marginBottom: HOLD_PX,
+                        // hold space after each brand; the Eshop card that follows Mennekes covers it, so no gap is left
+                        marginBottom: i === BLOCKS.length - 1 && !hasCover ? 0 : HOLD_PX,
                         zIndex: i + 1,
                         overflow: 'hidden',
                       }
                     : undefined
                 }
               >
-              <div data-stack-body className="max-w-7xl mx-auto px-4 sm:px-8 w-full will-change-transform" style={{ transformOrigin: 'center top' }}>
+              <div data-stack-body className={`max-w-7xl mx-auto px-4 sm:px-8 w-full will-change-transform ${stacked ? 'flex-1 min-h-0 flex flex-col' : ''}`} style={{ transformOrigin: 'center top' }}>
               <article
                 id={`brand-${brand.id}`}
-                className="flex flex-col bg-white rounded-2xl border overflow-hidden shadow-xs hover:shadow-lg transition-shadow"
+                className={`flex flex-col bg-white rounded-2xl border overflow-hidden shadow-xs hover:shadow-lg transition-shadow ${stacked ? 'flex-1' : ''}`}
                 style={{ borderColor: `${theme.bar}55` }}
               >
                 {/* Brand header: logo + name + tagline, in the brand colour */}
@@ -337,9 +355,9 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2">
+                <div className={`grid grid-cols-1 lg:grid-cols-2 ${stacked ? 'flex-1' : ''}`}>
                   {/* Text + categories */}
-                  <div className={`p-4 sm:p-10 lg:p-[clamp(0.75rem,2.6vh,2.5rem)] flex flex-col gap-4 sm:gap-5 lg:gap-[clamp(0.5rem,1.8vh,1.25rem)] ${imageLeft ? 'lg:order-2' : ''}`}>
+                  <div className={`p-4 sm:p-10 lg:p-[clamp(0.75rem,2.6vh,2.5rem)] flex flex-col gap-4 sm:gap-5 lg:gap-[clamp(0.5rem,1.8vh,1.25rem)] ${stacked ? 'lg:justify-center' : ''} ${imageLeft ? 'lg:order-2' : ''}`}>
                     <p className="text-sm sm:text-base lg:text-[clamp(0.8rem,1.9vh,1rem)] text-[#111111] leading-relaxed lg:leading-snug">{brand.shortDesc}</p>
 
                     <div>
@@ -454,14 +472,24 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
               </section>
             );
           })}
-      </div>
 
-      {/* Complete product-range call to action: 'Please explore our Eshop' + 'Visit our Eshop' */}
-      <section className="py-6 sm:py-8 bg-[#FFFAF6] border-b border-[#F1D9CA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <EshopCta />
-        </div>
-      </section>
+      </PinsWrap>
+
+      {/* Complete product-range call to action: 'Please explore our Eshop' + 'Visit our Eshop'.
+          A compact strip right after Mennekes (not a full-screen card), so there is no big empty space around it. */}
+      <div
+        {...(hasCover ? { 'data-stack-cover': '' } : {})}
+        className={`relative bg-[#FFFAF6] ${hasCover ? 'rounded-t-2xl shadow-[0_-14px_30px_-10px_rgba(35,24,21,0.3)]' : ''}`}
+        style={{ zIndex: BLOCKS.length + 1 }}
+      >
+        <section className="bg-[#FFFAF6] border-b border-[#F1D9CA] py-4 sm:py-5 rounded-t-2xl">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 w-full">
+            <EshopCta />
+          </div>
+        </section>
+        {children}
+      </div>
+      </div>
 
       {/* Photo lightbox */}
       {photo && (
