@@ -482,7 +482,7 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq, children }) =
         className={`relative bg-[#FFFAF6] ${hasCover ? 'rounded-t-2xl shadow-[0_-14px_30px_-10px_rgba(35,24,21,0.3)]' : ''}`}
         style={{ zIndex: BLOCKS.length + 1 }}
       >
-        <section className="bg-[#FFFAF6] border-b border-[#F1D9CA] py-4 sm:py-5 rounded-t-2xl">
+        <section className={`bg-[#FFFAF6] border-b border-[#F1D9CA] py-4 sm:py-5 ${hasCover ? 'rounded-t-2xl' : ''}`}>
           <div className="max-w-7xl mx-auto px-4 sm:px-8 w-full">
             <EshopCta />
           </div>
