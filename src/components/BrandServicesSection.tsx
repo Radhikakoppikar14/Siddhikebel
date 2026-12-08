@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ZoomIn, X, Sparkles, ChevronRight } from 'lucide-react';
 import { BRANDS_DATA, PRODUCTS_CATALOG } from '../data/siddhiData';
@@ -171,29 +171,107 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
   // SectionScroll glides from one to the next on scroll; touch screens use CSS scroll-snap (see .brand-snap in index.css).
   const fitH = useFitHeight(false);
 
+  // Stacked "pinned card" scrolling (laptops/desktops): each brand freezes under the header, and the next brand
+  // slides up and covers it like a deck of cards. While it is being covered, the card underneath shrinks and dims a little.
+  const stackRef = useRef<HTMLDivElement>(null);
+  const [headerH, setHeaderH] = useState(0);
+  const [vh, setVh] = useState(() => (typeof window === 'undefined' ? 800 : window.innerHeight));
+  // Real height each card needs (so a card taller than the screen is never clipped)
+  const [needH, setNeedH] = useState<number[]>([]);
+  const stacked = fitH !== undefined;
+
+  useEffect(() => {
+    const measure = () => {
+      const header = document.querySelector('header') as HTMLElement | null;
+      setHeaderH(header ? header.offsetHeight : 0);
+      setVh(window.innerHeight);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    const t = window.setTimeout(measure, 400);
+    return () => {
+      window.removeEventListener('resize', measure);
+      window.clearTimeout(t);
+    };
+  }, []);
+
+  useEffect(() => {
+    const stack = stackRef.current;
+    if (!stack || !stacked) return;
+    const cards = Array.from(stack.querySelectorAll<HTMLElement>('[data-stack-card]'));
+    const measure = () => {
+      setNeedH(
+        cards.map((card) => {
+          const body = card.querySelector<HTMLElement>('[data-stack-body]');
+          const cs = getComputedStyle(card);
+          return (body ? body.offsetHeight : 0) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 1;
+        }),
+      );
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    cards.forEach((c) => {
+      const body = c.querySelector<HTMLElement>('[data-stack-body]');
+      if (body) ro.observe(body);
+    });
+    return () => ro.disconnect();
+  }, [stacked, fitH]);
+
+  // Every card shares the height of the tallest one, capped to the space under the header so a brand always fits ONE view.
+  // If a card's content is taller than that space (short laptop screens), the content is scaled down just enough to fit.
+  const avail = Math.max(300, vh - headerH);
+  const maxNeed = needH.length ? Math.max(...needH) : 0;
+  const cardHeight = (_i: number) => (maxNeed > 0 ? Math.min(maxNeed, avail) : (fitH ?? 0));
+  const pinTop = (_i: number) => headerH;
+  const fit = maxNeed > avail ? avail / maxNeed : 1;
+  // Hold: each brand stays completely visible and frozen for this much extra scrolling (about 2-3 seconds of normal wheel
+  // scrolling) before the next brand starts to slide over it.
+  const HOLD_PX = Math.round(avail * 0.8);
+
+  useEffect(() => {
+    const stack = stackRef.current;
+    if (!stack || !stacked) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cards = Array.from(stack.querySelectorAll<HTMLElement>('[data-stack-card]'));
+    const bodies = cards.map((c) => c.querySelector<HTMLElement>('[data-stack-body]'));
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      cards.forEach((card, i) => {
+        const body = bodies[i];
+        const next = cards[i + 1];
+        if (!body) return;
+        if (!next || reduce) {
+          body.style.transform = fit < 1 ? `scale(${fit})` : '';
+          body.style.opacity = '';
+          return;
+        }
+        // 0 while the next card is still below, 1 once it fully covers this one
+        const dist = next.getBoundingClientRect().top - pinTop(i);
+        const p = Math.min(1, Math.max(0, 1 - dist / cardHeight(i)));
+        const sc = fit * (1 - 0.06 * p);
+        body.style.transform = sc < 1 ? `scale(${sc})` : '';
+        body.style.opacity = p > 0 ? String(1 - 0.45 * p) : '';
+      });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [stacked, fitH, headerH, vh, needH, fit]);
+
   return (
     <>
-          {BLOCKS.map((b, i) => {
-            const brand = BRANDS_DATA.find((x) => x.id === b.brandId);
-            if (!brand) return null;
-            const theme = THEME[brand.id];
-            const imageLeft = i % 2 === 1;
-            const brandName = brand.name;
-            const listingUrl = brandPath(brand.id);
-            const thumbIds = THUMB_IDS[brand.id];
-            const thumbs = thumbIds
-              ? thumbIds.map((id) => PRODUCTS_CATALOG.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p && !!p.image)
-              : PRODUCTS_CATALOG.filter((p) => p.brandId === brand.id && p.image).slice(0, 3);
-
-            return (
-              <section
-                key={b.brandId}
-                id={i === 0 ? 'services' : undefined}
-                className="brand-snap bg-white border-b border-[#F1D9CA] py-5 sm:py-6 lg:py-[clamp(0.5rem,1.8vh,1.5rem)] lg:flex lg:flex-col lg:justify-center"
-                style={fitH ? { minHeight: fitH } : undefined}
-              >
-              <div className="max-w-7xl mx-auto px-4 sm:px-8 w-full">
-              {i === 0 && (
+      <div ref={stackRef} data-card-stack className="bg-white" style={{ display: 'flow-root' }}>
+      {/* Section heading: scrolls away normally, then the first brand card pins */}
+      <div id="services" className="scroll-mt-20 bg-white px-4 sm:px-8 pt-6 sm:pt-8 pb-4">
+        <div className="max-w-7xl mx-auto w-full">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-4 lg:mb-[clamp(0.4rem,1.6vh,1.25rem)]">
                   <div>
                     <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-[#111111] mb-2 lg:mb-[clamp(0.2rem,0.8vh,0.5rem)] px-3 py-1 rounded-full bg-[#FFF1E8] border border-[#F1D9CA]">
@@ -209,7 +287,39 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
                     industries to enhance electrical performance and safety compliance.
                   </p>
                 </div>
-              )}
+        </div>
+      </div>
+          {BLOCKS.map((b, i) => {
+            const brand = BRANDS_DATA.find((x) => x.id === b.brandId);
+            if (!brand) return null;
+            const theme = THEME[brand.id];
+            const imageLeft = i % 2 === 1;
+            const brandName = brand.name;
+            const listingUrl = brandPath(brand.id);
+            const thumbIds = THUMB_IDS[brand.id];
+            const thumbs = thumbIds
+              ? thumbIds.map((id) => PRODUCTS_CATALOG.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p && !!p.image)
+              : PRODUCTS_CATALOG.filter((p) => p.brandId === brand.id && p.image).slice(0, 3);
+
+            return (
+              <section
+                key={b.brandId}
+                data-stack-card
+                className={`brand-snap bg-white border-b border-[#F1D9CA] ${stacked ? 'flex flex-col justify-start pt-2 pb-0 rounded-t-2xl shadow-[0_-14px_30px_-10px_rgba(35,24,21,0.3)]' : 'py-5 sm:py-6 lg:py-[clamp(0.5rem,1.8vh,1.5rem)] lg:flex lg:flex-col lg:justify-center'}`}
+                style={
+                  stacked
+                    ? {
+                        position: 'sticky',
+                        top: pinTop(i),
+                        height: cardHeight(i),
+                        marginBottom: HOLD_PX,
+                        zIndex: i + 1,
+                        overflow: 'hidden',
+                      }
+                    : undefined
+                }
+              >
+              <div data-stack-body className="max-w-7xl mx-auto px-4 sm:px-8 w-full will-change-transform" style={{ transformOrigin: 'center top' }}>
               <article
                 id={`brand-${brand.id}`}
                 className="flex flex-col bg-white rounded-2xl border overflow-hidden shadow-xs hover:shadow-lg transition-shadow"
@@ -344,6 +454,7 @@ export const BrandServicesSection: React.FC<Props> = ({ onOpenRfq }) => {
               </section>
             );
           })}
+      </div>
 
       {/* Complete product-range call to action: 'Please explore our Eshop' + 'Visit our Eshop' */}
       <section className="py-6 sm:py-8 bg-[#FFFAF6] border-b border-[#F1D9CA]">

@@ -69,7 +69,7 @@ export const WhyBrands: React.FC = () => (
         </p>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {BLOCKS.map((b) => {
           const brand = BRANDS_DATA.find((x) => x.id === b.brandId);
           if (!brand) return null;

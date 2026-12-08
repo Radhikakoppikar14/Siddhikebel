@@ -93,7 +93,7 @@ function AppContent() {
       <Navbar onOpenContactModal={handleOpenContactModal} onReplayIntro={() => setShowIntro(true)} />
 
       {/* Dedicated Page Routes with Smooth Page-Entrance Animations */}
-      <main className="flex-1 overflow-hidden">
+      <main className="flex-1 overflow-x-clip">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}

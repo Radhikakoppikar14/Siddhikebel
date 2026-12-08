@@ -24,9 +24,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onGoToContact, onSelectBrand
       <StatsStrip />
 
       {/* 3. Services for industries: the LAPP, Eaton, Partex and Mennekes sections */}
-      <MotionReveal direction="up" yOffset={50} duration={0.9}>
-        <BrandServicesSection onOpenRfq={onGoToContact} />
-      </MotionReveal>
+      <BrandServicesSection onOpenRfq={onGoToContact} />
 
       {/* 3b. Why LAPP, Eaton and Partex */}
       <WhyBrands />

@@ -18,8 +18,12 @@ const headerHeight = () => {
 };
 
 const getTargets = (): HTMLElement[] => {
-  const list = Array.from(document.querySelectorAll<HTMLElement>('main section')).filter(
-    (s) => !s.parentElement?.closest('section') && s.offsetHeight > 0,
+  // The pinned brand-card stack is ONE target: inside it the page scrolls normally so the cards can pin and overlap.
+  const list = Array.from(document.querySelectorAll<HTMLElement>('main section, main [data-card-stack]')).filter(
+    (s) =>
+      !s.parentElement?.closest('section') &&
+      !(s.tagName === 'SECTION' && s.parentElement?.closest('[data-card-stack]')) &&
+      s.offsetHeight > 0,
   );
   const footer = document.querySelector('footer') as HTMLElement | null;
   if (footer) list.push(footer);
@@ -49,6 +53,7 @@ export const SectionScroll = () => {
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       const target = e.target as HTMLElement | null;
       if (document.body.style.overflow === 'hidden') return; // a modal is open
+      if (document.querySelector('[data-no-section-scroll]')) return; // detail pages (e.g. product pages) scroll normally
       if (target?.closest('[class*="fixed"], [role="dialog"]')) return; // modal / popup layers
       if (insideScrollable(target)) return;
 

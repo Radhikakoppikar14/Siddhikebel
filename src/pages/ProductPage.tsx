@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ChevronRight, Package, ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { BRANDS_DATA, PRODUCTS_CATALOG } from '../data/siddhiData';
@@ -26,6 +26,21 @@ export const ProductPage: React.FC<ProductPageProps> = ({ productId: productIdPr
   const productId = productIdProp ?? params.productId;
   const [imgFailed, setImgFailed] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
+  // The title band is frozen right under the site header while the page scrolls
+  const [navH, setNavH] = useState(0);
+  useEffect(() => {
+    const measure = () => {
+      const nav = document.querySelector('header') as HTMLElement | null;
+      setNavH(nav ? nav.offsetHeight : 0);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    const t = window.setTimeout(measure, 400);
+    return () => {
+      window.removeEventListener('resize', measure);
+      window.clearTimeout(t);
+    };
+  }, []);
 
   const product = PRODUCTS_CATALOG.find((p) => p.id === productId);
   if (!product) return <Navigate to="/products.html" replace />;
@@ -50,31 +65,31 @@ export const ProductPage: React.FC<ProductPageProps> = ({ productId: productIdPr
   ];
 
   return (
-    <div className="bg-white text-[#231815]">
-      {/* Breadcrumb + title band */}
-      <header className="border-b-4 bg-[#FFF1E8]" style={{ borderColor: brand.color }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
-          <nav className="flex flex-wrap items-center gap-2 text-sm text-[#111111]" aria-label="Breadcrumb">
+    <div className="bg-white text-[#231815]" data-no-section-scroll>
+      {/* Breadcrumb + title band (original layout) */}
+      <div className="sticky z-30 border-b-4 bg-[#FFF1E8] shadow-sm" style={{ borderColor: brand.color, top: navH }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3">
+          <nav className="flex items-center gap-1.5 text-[13px] sm:text-sm text-[#111111] whitespace-nowrap overflow-hidden" aria-label="Breadcrumb">
             <Link to="/index.html" className="hover:underline">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-3 h-3 shrink-0" />
             <Link to="/products.html" className="hover:underline">Products</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-3 h-3 shrink-0" />
             <Link to={brandPath(brand.id)} className="hover:underline">{brand.name}</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="font-semibold">{product.name}</span>
+            <ChevronRight className="w-3 h-3 shrink-0" />
+            <span className="font-semibold truncate">{product.name}</span>
           </nav>
-          <div className="mt-4 flex flex-wrap items-center gap-4">
-            <Link to={brandPath(brand.id)} className="inline-flex items-center justify-center bg-white rounded-md shadow-sm border border-[#F1D9CA] shrink-0 w-32 h-12 sm:w-40 sm:h-14 px-3 py-1.5" aria-label={`${brand.name} products`}>
+          <div className="mt-2 flex items-center gap-4">
+            <Link to={brandPath(brand.id)} className="inline-flex items-center justify-center bg-white rounded-md shadow-sm border border-[#F1D9CA] shrink-0 w-28 h-10 sm:w-36 sm:h-12 px-3 py-1.5" aria-label={`${brand.name} products`}>
               {logoFailed ? (
                 <span className="text-sm font-bold">{brand.name}</span>
               ) : (
                 <img src={brand.logo} alt={`${brand.name} logo`} onError={() => setLogoFailed(true)} className="no-zoom max-h-full max-w-full object-contain" />
               )}
             </Link>
-            <h1 className="product-title">{product.name}</h1>
+            <h1 className="product-title truncate">{product.name}</h1>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Image + summary + calls to action */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-10 grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
